@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Board | IPI Akademija</title>
+<link rel="stylesheet" href="css/izgled.css">
+<link rel="icon" href="favicon.ico">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+.visual-page {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.visual-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.visual-heading h1 {
+    color: #292929;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.visual-heading p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.visual-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+}
+
+.visual-toolbar button,
+.visual-toolbar label {
+    border: none;
+    background: #b90e18;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: Verdana, sans-serif;
+    transition: 0.2s;
+}
+
+.visual-toolbar button:hover,
+.visual-toolbar label:hover {
+    background: #850a12;
+    transform: translateY(-2px);
+}
+
+.visual-toolbar .light-button {
+    background: #e9e4e2;
+    color: #333;
+}
+
+.visual-toolbar .light-button:hover {
+    background: #d8ceca;
+}
+
+.visual-toolbar input[type="color"] {
+    width: 30px;
+    height: 28px;
+    border: none;
+    cursor: pointer;
+    vertical-align: middle;
+    background: transparent;
+}
+
+#imageInput {
+    display: none;
+}
+
+.board-info {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+#visualBoard {
+    position: relative;
+    width: 100%;
+    min-height: 650px;
+    background: #f5f0ed;
+    border: 2px dashed #d5c5bf;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    touch-action: pan-y;
+}
+
+.board-element {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.board-element:active {
+    cursor: grabbing;
+}
+
+.board-element.selected {
+    outline: 2px solid #b90e18;
+    outline-offset: 3px;
+}
+
+.board-image {
+    width: 220px;
+    max-height: 260px;
+    object-fit: cover;
+    display: block;
+    border-radius: 9px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    pointer-events: none;
+}
+
+.board-note {
+    width: 190px;
+    min-height: 130px;
+    padding: 17px;
+    border-radius: 5px;
+    box-shadow: 2px 5px 12px rgba(0,0,0,0.12);
+    font-family: Verdana, sans-serif;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    background: #fff1a8;
+}
+
+.board-note textarea {
+    width: 100%;
+    min-height: 95px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    background: transparent;
+    font: inherit;
+    color: #333;
+    user-select: text;
+    touch-action: auto;
+}
+
+.board-element .delete-element {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background: #b90e18;
+    color: white;
+    cursor: pointer;
+    font-size: 17px;
+    line-height: 25px;
+    display: none;
+    padding: 0;
+}
+
+.board-element.selected .delete-element {
+    display: block;
+}
+
+.board-empty-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #a69a94;
+    text-align: center;
+    width: 85%;
+    line-height: 1.7;
+    pointer-events: none;
+}
+
+#emailModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.email-box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.email-box h2 {
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.email-box p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.email-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.email-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.email-actions button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #b90e18;
+    color: white;
+}
+
+.email-actions .cancel-button {
+    background: #777;
+}
+
+.email-actions button:hover {
+    opacity: 0.85;
+}
+
+@media(max-width: 768px) {
+    .visual-page {
+        padding: 12px;
+    }
+
+    .visual-heading h1 {
+        font-size: 28px;
+    }
+
+    .visual-toolbar {
+        padding: 13px;
+    }
+
+    #visualBoard {
+        min-height: 600px;
+    }
+
+    .board-image {
+        width: 160px;
+        max-height: 210px;
+    }
+
+    .board-note {
+        width: 155px;
+        min-height: 115px;
+        padding: 12px;
+    }
+}
+
+@media(max-width: 480px) {
+    .visual-toolbar button,
+    .visual-toolbar label {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    #visualBoard {
+        min-height: 550px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">
+        <img src="slike/logo-ipi.png" alt="IPI Akademija">
+    </a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="visual-page">
+
+    <section class="visual-heading">
+        <h1>Visual Board</h1>
+        <p>
+            Kreirajte vlastitu inspiracijsku ploču, dodajte slike,
+            zabilježite ideje i organizujte inspiraciju na jednom mjestu.
+        </p>
+    </section>
+
+    <section class="visual-toolbar">
+
+        <label for="imageInput">+ Dodaj sliku</label>
+        <input type="file" id="imageInput" accept="image/*" multiple>
+
+        <button onclick="addNote()">+ Dodaj bilješku</button>
+
+        <button class="light-button" onclick="changeNoteColor('#fff1a8')">Žuta</button>
+        <button class="light-button" onclick="changeNoteColor('#f8cbd2')">Roza</button>
+        <button class="light-button" onclick="changeNoteColor('#cce8d5')">Zelena</button>
+        <button class="light-button" onclick="changeNoteColor('#d7e5fa')">Plava</button>
+
+        <label class="light-button">
+            Boja ploče
+            <input type="color" id="boardColor" value="#f5f0ed">
+        </label>
+
+        <button class="light-button" onclick="deleteSelected()">Obriši odabrano</button>
+        <button class="light-button" onclick="clearBoard()">Očisti ploču</button>
+
+        <button onclick="exportPNG()">Snimi kao PNG</button>
+        <button onclick="exportPDF()">Snimi kao PDF</button>
+        <button onclick="openEmail()">Pošalji mailom</button>
+
+    </section>
+
+    <p class="board-info">
+        Povucite slike i bilješke mišem ili prstom kako biste ih rasporedili.
+        Kliknite na bilješku da biste uredili tekst ili promijenili njenu boju.
+        Vaša ploča se automatski čuva u pregledniku.
+    </p>
+
+    <div id="visualBoard">
+        <div class="board-empty-message" id="emptyMessage">
+            Vaša kreativna ploča čeka na inspiraciju.
+            <br>
+            Dodajte slike i bilješke da započnete!
+        </div>
+    </div>
+
+</main>
+
+<div id="emailModal">
+    <div class="email-box">
+        <h2>Pošalji Visual Board</h2>
+        <p>Unesite e-mail adresu na koju želite poslati poruku.</p>
+
+        <form id="emailForm">
+            <label for="emailAddress">E-mail adresa:</label>
+            <input
+                type="email"
+                id="emailAddress"
+                placeholder="Unesite e-mail adresu"
+                required
+            >
+
+            <div class="email-actions">
+                <button type="submit">Pošalji</button>
+                <button type="button" class="cancel-button" onclick="closeEmail()">Poništi</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>
+
+<script>
+const board = document.getElementById("visualBoard");
+const imageInput = document.getElementById("imageInput");
+const emptyMessage = document.getElementById("emptyMessage");
+
+const STORAGE_KEY = "ipi-visual-board";
+
+let selectedElement = null;
+let highestZIndex = 1;
+let saveTimeout = null;
+
+function updateEmptyMessage() {
+    emptyMessage.style.display =
+        board.querySelectorAll(".board-element").length === 0
+        ? "block"
+        : "none";
+}
+
+function selectElement(element) {
+    if (selectedElement) {
+        selectedElement.classList.remove("selected");
+    }
+
+    selectedElement = element;
+
+    if (selectedElement) {
+        selectedElement.classList.add("selected");
+        highestZIndex++;
+        selectedElement.style.zIndex = highestZIndex;
+    }
+}
+
+function saveBoard() {
+    clearTimeout(saveTimeout);
+
+    saveTimeout = setTimeout(function() {
+        const elements = [];
+
+        board.querySelectorAll(".board-element").forEach(element => {
+            const note = element.querySelector(".board-note");
+            const image = element.querySelector(".board-image");
+
+            if (note) {
+                elements.push({
+                    type: "note",
+                    left: element.style.left,
+                    top: element.style.top,
+                    zIndex: element.style.zIndex,
+                    color: note.style.backgroundColor,
+                    text: note.querySelector("textarea").value
+                });
+            }
+
+            if (image) {
+                elements.push({
+                    type: "image",
+                    left: element.style.left,
+                    top: element.style.top,
+                    zIndex: element.style.zIndex,
+                    src: image.src
+                });
+            }
+        });
+
+        const data = {
+            background: board.style.backgroundColor || "#f5f0ed",
+            elements: elements
+        };
+
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (error) {
+            alert("Nije moguće sačuvati sve elemente. Možda je memorija preglednika puna.");
+            console.error(error);
+        }
+    }, 300);
+}
+
+function makeDraggable(element) {
+    let startX = 0;
+    let startY = 0;
+    let originalX = 0;
+    let originalY = 0;
+    let dragging = false;
+
+    element.addEventListener("pointerdown", function(event) {
+        if (
+            event.target.closest("button") ||
+            event.target.tagName === "TEXTAREA"
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        selectElement(element);
+
+        dragging = true;
+        startX = event.clientX;
+        startY = event.clientY;
+        originalX = element.offsetLeft;
+        originalY = element.offsetTop;
+
+        element.setPointerCapture(event.pointerId);
+    });
+
+    element.addEventListener("pointermove", function(event) {
+        if (!dragging) return;
+
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+
+        const maxX = Math.max(0, board.clientWidth - element.offsetWidth);
+        const maxY = Math.max(0, board.clientHeight - element.offsetHeight);
+
+        const newX = Math.max(0, Math.min(maxX, originalX + dx));
+        const newY = Math.max(0, Math.min(maxY, originalY + dy));
+
+        element.style.left = newX + "px";
+        element.style.top = newY + "px";
+    });
+
+    element.addEventListener("pointerup", function() {
+        if (dragging) {
+            dragging = false;
+            saveBoard();
+        }
+    });
+
+    element.addEventListener("pointercancel", function() {
+        dragging = false;
+        saveBoard();
+    });
+
+    element.addEventListener("click", function() {
+        selectElement(element);
+    });
+}
+
+function createElement(content, type, savedData = null) {
+    const element = document.createElement("div");
+    element.className = "board-element " + type;
+
+    element.style.left = savedData?.left || (30 + Math.random() * 100) + "px";
+    element.style.top = savedData?.top || (30 + Math.random() * 100) + "px";
+    element.style.zIndex = savedData?.zIndex || ++highestZIndex;
+
+    element.appendChild(content);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-element";
+    deleteButton.type = "button";
+    deleteButton.textContent = "×";
+    deleteButton.title = "Obriši element";
+
+    deleteButton.addEventListener("click", function(event) {
+        event.stopPropagation();
+
+        if (selectedElement === element) {
+            selectedElement = null;
+        }
+
+        element.remove();
+        updateEmptyMessage();
+        saveBoard();
+    });
+
+    element.appendChild(deleteButton);
+    board.appendChild(element);
+
+    makeDraggable(element);
+    selectElement(element);
+    updateEmptyMessage();
+
+    return element;
+}
+
+function addNote(text = "", color = "#fff1a8", savedData = null) {
+    const note = document.createElement("div");
+    note.className = "board-note";
+    note.style.backgroundColor = color;
+
+    const textarea = document.createElement("textarea");
+    textarea.placeholder = "Napišite svoju ideju...";
+    textarea.value = text;
+
+    textarea.addEventListener("input", saveBoard);
+
+    note.appendChild(textarea);
+
+    const element = createElement(note, "note-element", savedData);
+
+    if (!savedData) {
+        textarea.focus();
+    }
+
+    saveBoard();
+    return element;
+}
+
+imageInput.addEventListener("change", function() {
+    const files = Array.from(this.files);
+
+    files.forEach(file => {
+        if (!file.type.startsWith("image/")) {
+            alert("Datoteka " + file.name + " nije slika.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            addImage(event.target.result);
+        };
+
+        reader.onerror = function() {
+            alert("Došlo je do greške pri učitavanju slike.");
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    this.value = "";
+});
+
+function addImage(source, savedData = null) {
+    const img = document.createElement("img");
+    img.src = source;
+    img.className = "board-image";
+    img.alt = "Slika na Visual Board ploči";
+
+    createElement(img, "image-element", savedData);
+    saveBoard();
+}
+
+function changeNoteColor(color) {
+    if (!selectedElement) {
+        alert("Prvo odaberite bilješku.");
+        return;
+    }
+
+    const note = selectedElement.querySelector(".board-note");
+
+    if (!note) {
+        alert("Odabrani element nije bilješka.");
+        return;
+    }
+
+    note.style.backgroundColor = color;
+    saveBoard();
+}
+
+document.getElementById("boardColor").addEventListener("input", function() {
+    board.style.backgroundColor = this.value;
+    saveBoard();
+});
+
+function deleteSelected() {
+    if (!selectedElement) {
+        alert("Prvo odaberite element koji želite obrisati.");
+        return;
+    }
+
+    selectedElement.remove();
+    selectedElement = null;
+
+    updateEmptyMessage();
+    saveBoard();
+}
+
+function clearBoard() {
+    if (!confirm("Da li ste sigurni da želite očistiti cijelu ploču?")) {
+        return;
+    }
+
+    board.querySelectorAll(".board-element").forEach(element => element.remove());
+
+    selectedElement = null;
+    updateEmptyMessage();
+    saveBoard();
+}
+
+function loadBoard() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) {
+        updateEmptyMessage();
+        return;
+    }
+
+    try {
+        const data = JSON.parse(saved);
+
+        board.style.backgroundColor = data.background || "#f5f0ed";
+        document.getElementById("boardColor").value =
+            data.background || "#f5f0ed";
+
+        (data.elements || []).forEach(item => {
+            if (item.type === "note") {
+                const note = document.createElement("div");
+                note.className = "board-note";
+                note.style.backgroundColor = item.color || "#fff1a8";
+
+                const textarea = document.createElement("textarea");
+                textarea.placeholder = "Napišite svoju ideju...";
+                textarea.value = item.text || "";
+                textarea.addEventListener("input", saveBoard);
+
+                note.appendChild(textarea);
+
+                createElement(note, "note-element", item);
+            }
+
+            if (item.type === "image" && item.src) {
+                const img = document.createElement("img");
+                img.src = item.src;
+                img.className = "board-image";
+                img.alt = "Sačuvana slika";
+
+                createElement(img, "image-element", item);
+            }
+
+            highestZIndex = Math.max(
+                highestZIndex,
+                Number(item.zIndex) || 1
+            );
+        });
+
+        if (selectedElement) {
+            selectedElement.classList.remove("selected");
+            selectedElement = null;
+        }
+
+        updateEmptyMessage();
+
+    } catch (error) {
+        console.error("Greška pri učitavanju ploče:", error);
+        alert("Sačuvani sadržaj nije moguće učitati.");
+    }
+}
+
+function prepareBoardForExport() {
+    if (selectedElement) {
+        selectedElement.classList.remove("selected");
+    }
+
+    document.querySelectorAll(".delete-element").forEach(button => {
+        button.style.display = "none";
+    });
+
+    emptyMessage.style.display = "none";
+}
+
+function restoreBoardAfterExport() {
+    document.querySelectorAll(".delete-element").forEach(button => {
+        button.style.display = "";
+    });
+
+    if (selectedElement) {
+        selectedElement.classList.add("selected");
+    }
+
+    updateEmptyMessage();
+}
+
+async function captureBoard() {
+    prepareBoardForExport();
+
+    try {
+        return await html2canvas(board, {
+            scale: 2,
+            backgroundColor: null,
+            useCORS: true
+        });
+    } finally {
+        restoreBoardAfterExport();
+    }
+}
+
+async function exportPNG() {
+    try {
+        const canvas = await captureBoard();
+
+        const link = document.createElement("a");
+        link.download = "IPI-Visual-Board.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+    } catch (error) {
+        alert("Greška prilikom snimanja PNG datoteke.");
+        console.error(error);
+    }
+}
+
+async function exportPDF() {
+    try {
+        const canvas = await captureBoard();
+        const image = canvas.toDataURL("image/png");
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("landscape", "mm", "a4");
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        const margin = 10;
+
+        const ratio = Math.min(
+            (pageWidth - margin * 2) / canvas.width,
+            (pageHeight - margin * 2) / canvas.height
+        );
+
+        const width = canvas.width * ratio;
+        const height = canvas.height * ratio;
+
+        pdf.addImage(
+            image,
+            "PNG",
+            (pageWidth - width) / 2,
+            (pageHeight - height) / 2,
+            width,
+            height
+        );
+
+        pdf.save("IPI-Visual-Board.pdf");
+
+    } catch (error) {
+        alert("Greška prilikom izrade PDF datoteke.");
+        console.error(error);
+    }
+}
+
+function openEmail() {
+    document.getElementById("emailModal").style.display = "flex";
+    document.getElementById("emailAddress").focus();
+}
+
+function closeEmail() {
+    document.getElementById("emailModal").style.display = "none";
+}
+
+document.getElementById("emailForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("emailAddress").value.trim();
+
+    if (!email) {
+        alert("Unesite e-mail adresu.");
+        return;
+    }
+
+    const subject = encodeURIComponent("IPI Akademija - Visual Board");
+
+    const body = encodeURIComponent(
+        "Poštovani,\n\n" +
+        "Šaljem vam poruku u vezi sa Visual Board pločom kreiranom " +
+        "u okviru Student Fun Zone projekta.\n\n" +
+        "Srdačan pozdrav."
+    );
+
+    window.location.href =
+        "mailto:" + encodeURIComponent(email) +
+        "?subject=" + subject +
+        "&body=" + body;
+
+    closeEmail();
+});
+
+document.getElementById("emailModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeEmail();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeEmail();
+    }
+});
+
+board.addEventListener("pointerdown", function(event) {
+    if (event.target === board && selectedElement) {
+        selectedElement.classList.remove("selected");
+        selectedElement = null;
+    }
+});
+
+loadBoard();
+</script>
+
+</body>
+</html>
