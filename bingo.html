@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo | Student Fun Zone</title>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .bingo-page {
+            max-width: 1200px;
+            margin: 35px auto 60px;
+            padding: 20px;
+        }
+
+        .bingo-hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .bingo-hero .eyebrow {
+            color: #b90e18;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .bingo-hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            color: #292929;
+            margin: 10px 0;
+        }
+
+        .bingo-hero h1 span {
+            color: #b90e18;
+        }
+
+        .bingo-hero p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        .bingo-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 18px;
+            border-radius: 13px;
+            text-align: center;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 14px rgba(0,0,0,.05);
+        }
+
+        .stat-card span {
+            display: block;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #b90e18;
+            font-size: 27px;
+            margin-top: 6px;
+        }
+
+        .game-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .game-card,
+        .side-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 17px;
+            padding: 22px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .card-heading h2 {
+            font-size: 20px;
+            color: #333;
+            margin: 0;
+        }
+
+        .game-badge {
+            background: #f8e9e9;
+            color: #b90e18;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 9px;
+        }
+
+        .bingo-letter {
+            background: #b90e18;
+            color: white;
+            text-align: center;
+            font-size: 23px;
+            font-weight: bold;
+            padding: 13px 5px;
+            border-radius: 9px;
+        }
+
+        .bingo-cell {
+            aspect-ratio: 1;
+            border: 2px solid #eee;
+            background: #fafafa;
+            border-radius: 10px;
+            font-size: clamp(15px, 2.5vw, 22px);
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .bingo-cell:hover {
+            border-color: #b90e18;
+            background: #fff4f4;
+            transform: translateY(-2px);
+        }
+
+        .bingo-cell.marked {
+            background: #b90e18;
+            color: white;
+            border-color: #b90e18;
+            box-shadow: 0 3px 9px rgba(185,14,24,.2);
+        }
+
+        .bingo-cell.free {
+            background: #f8e9e9;
+            color: #b90e18;
+            border-color: #f0d1d1;
+            font-size: 13px;
+            cursor: default;
+        }
+
+        .bingo-cell.win-cell {
+            background: #287c52;
+            border-color: #287c52;
+            color: white;
+            animation: winPulse .7s infinite alternate;
+        }
+
+        @keyframes winPulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.06); }
+        }
+
+        .card-hint {
+            color: #888;
+            font-size: 13px;
+            text-align: center;
+            margin: 16px 0 0;
+        }
+
+        .side-card {
+            margin-bottom: 20px;
+        }
+
+        .draw-display {
+            background: linear-gradient(135deg, #b90e18, #780810);
+            color: white;
+            padding: 24px 15px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .draw-display p {
+            margin: 0;
+            opacity: .85;
+            font-size: 13px;
+        }
+
+        .drawn-ball {
+            width: 105px;
+            height: 105px;
+            margin: 15px auto;
+            border-radius: 50%;
+            background: white;
+            color: #b90e18;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 37px;
+            font-weight: bold;
+            box-shadow: 0 5px 18px rgba(0,0,0,.2);
+        }
+
+        .drawn-ball.animate {
+            animation: ballPop .5s ease;
+        }
+
+        @keyframes ballPop {
+            0% { transform: scale(.4) rotate(-30deg); opacity: .3; }
+            70% { transform: scale(1.15) rotate(8deg); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .draw-controls {
+            display: grid;
+            gap: 10px;
+        }
+
+        .bingo-btn {
+            width: 100%;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 9px;
+            background: #b90e18;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .bingo-btn:hover {
+            background: #920b13;
+            transform: translateY(-2px);
+        }
+
+        .bingo-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .bingo-btn.secondary {
+            background: #f1eeee;
+            color: #444;
+        }
+
+        .bingo-btn.secondary:hover {
+            background: #e5dddd;
+        }
+
+        .bingo-btn.dark {
+            background: #383838;
+        }
+
+        .bingo-btn.dark:hover {
+            background: #222;
+        }
+
+        .bingo-message {
+            display: none;
+            padding: 15px;
+            margin-top: 18px;
+            background: #e8f5ed;
+            color: #287c52;
+            border: 1px solid #c7e8d3;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .bingo-message.show {
+            display: block;
+            animation: ballPop .4s ease;
+        }
+
+        .history-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 35px;
+        }
+
+        .history-ball {
+            background: #f7e9e9;
+            color: #a40d16;
+            border-radius: 50%;
+            width: 39px;
+            height: 39px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty-history {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .instructions {
+            margin-top: 22px;
+            padding: 18px;
+            background: #faf7f7;
+            border-radius: 12px;
+        }
+
+        .instructions h3 {
+            color: #b90e18;
+            margin: 0 0 10px;
+        }
+
+        .instructions p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        @media(max-width: 800px) {
+            .game-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .bingo-stats {
+                gap: 8px;
+            }
+
+            .stat-card {
+                padding: 13px 5px;
+            }
+
+            .stat-card strong {
+                font-size: 22px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .bingo-page {
+                padding: 10px;
+            }
+
+            .game-card,
+            .side-card {
+                padding: 14px;
+            }
+
+            .bingo-grid {
+                gap: 5px;
+            }
+
+            .bingo-letter {
+                padding: 10px 3px;
+                font-size: 18px;
+            }
+
+            .bingo-cell {
+                border-radius: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="slike/logo-ipi.png" alt="IPI Akademija" height="65">
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="raspored.html">Raspored</a></li>
+        <li><a href="popis.html">Popis</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li class="dropdown">
+            <a href="StudentFunZone.html">Student Fun Zone</a>
+            <ul class="dropdown-content">
+                <li><a href="bingo.html">Bingo</a></li>
+                <li><a href="kviz.html">Kviz</a></li>
+                <li><a href="whiteboard.html">Whiteboard</a></li>
+                <li><a href="visual-board.html">Visual Board</a></li>
+                <li><a href="kanban.html">Kanban Board</a></li>
+                <li><a href="akvarijum.html">Akvarijum</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<main class="bingo-page">
+
+    <section class="bingo-hero">
+        <div class="eyebrow">STUDENT FUN ZONE</div>
+        <h1>Vrijeme je za <span>Bingo!</span></h1>
+        <p>Isprobaj sreću, prati izvučene brojeve i ostvari pobjedu.</p>
+    </section>
+
+    <section class="bingo-stats">
+        <div class="stat-card">
+            <span>Izvučeni brojevi</span>
+            <strong id="drawCount">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Preostali brojevi</span>
+            <strong id="remainingCount">75</strong>
+        </div>
+        <div class="stat-card">
+            <span>Status igre</span>
+            <strong id="gameStatus">Aktivna</strong>
+        </div>
+    </section>
+
+    <div class="game-layout">
+
+        <section class="game-card">
+            <div class="card-heading">
+                <h2>Tvoja Bingo kartica</h2>
+                <span class="game-badge">5 × 5</span>
+            </div>
+
+            <div class="bingo-grid" id="bingoGrid"></div>
+
+            <p class="card-hint">
+                Klikni na polje da ga ručno označiš ili sačekaj da se broj izvuče.
+            </p>
+
+            <div class="bingo-message" id="bingoMessage"></div>
+        </section>
+
+        <aside>
+            <section class="side-card">
+                <div class="card-heading">
+                    <h2>Izvlačenje brojeva</h2>
+                </div>
+
+                <div class="draw-display">
+                    <p>POSLJEDNJI IZVUČENI BROJ</p>
+                    <div class="drawn-ball" id="lastNumber">–</div>
+                    <p id="lastLetter">Čekamo prvi broj...</p>
+                </div>
+
+                <div class="draw-controls">
+                    <button class="bingo-btn" id="drawButton" onclick="drawNumber()">
+                        Izvuci broj
+                    </button>
+                    <button class="bingo-btn secondary" onclick="autoMark()">
+                        Označi izvučene brojeve
+                    </button>
+                    <button class="bingo-btn dark" onclick="newGame()">
+                        Započni novu igru
+                    </button>
+                </div>
+            </section>
+
+            <section class="side-card">
+                <div class="card-heading">
+                    <h2>Historija izvlačenja</h2>
+                    <span class="game-badge" id="historyCount">0 brojeva</span>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <span class="empty-history">Još nema izvučenih brojeva.</span>
+                </div>
+            </section>
+
+            <section class="instructions">
+                <h3>Kako igrati?</h3>
+                <p>
+                    1. Dobijaš nasumično generisanu Bingo karticu.<br>
+                    2. Klikni na dugme za izvlačenje broja.<br>
+                    3. Izvučeni brojevi automatski se označavaju na kartici.<br>
+                    4. Ostvari pet označenih polja u redu, koloni ili dijagonali i osvoji Bingo!
+                </p>
+            </section>
+        </aside>
+
+    </div>
+</main>
+
+<footer>
+    <p>© Internacionalna poslovno-informaciona akademija Tuzla</p>
+</footer>
+
+<script>
+    // Podaci igre
+    const grid = document.getElementById("bingoGrid");
+    const historyList = document.getElementById("historyList");
+
+    const ranges = [
+        { letter: "B", min: 1, max: 15 },
+        { letter: "I", min: 16, max: 30 },
+        { letter: "N", min: 31, max: 45 },
+        { letter: "G", min: 46, max: 60 },
+        { letter: "O", min: 61, max: 75 }
+    ];
+
+    let drawnNumbers = [];
+    let markedNumbers = new Set();
+    let winningLine = null;
+    let gameFinished = false;
+
+    // Generisanje nasumičnih brojeva
+    function shuffle(array) {
+        return array.sort(() => Math.random() - 0.5);
+    }
+
+    function generateCard() {
+        grid.innerHTML = "";
+
+        ranges.forEach(range => {
+            const header = document.createElement("div");
+            header.className = "bingo-letter";
+            header.textContent = range.letter;
+            grid.appendChild(header);
+        });
+
+        const columns = ranges.map(range => {
+            const values = Array.from(
+                { length: range.max - range.min + 1 },
+                (_, index) => range.min + index
+            );
+
+            return shuffle(values).slice(0, 5);
+        });
+
+        for (let row = 0; row < 5; row++) {
+            for (let col = 0; col < 5; col++) {
+                const cell = document.createElement("button");
+                cell.className = "bingo-cell";
+
+                if (row === 2 && col === 2) {
+                    cell.textContent = "FREE";
+                    cell.classList.add("free", "marked");
+                } else {
+                    const number = columns[col][row];
+
+                    cell.textContent = number;
+                    cell.dataset.number = number;
+
+                    cell.addEventListener("click", () => toggleMark(number));
+                }
+
+                grid.appendChild(cell);
+            }
+        }
+
+        markedNumbers = new Set();
+        markedNumbers.add("FREE");
+    }
+
+    // Pronalaženje polja na kartici
+    function getCell(number) {
+        return document.querySelector(
+            `.bingo-cell[data-number="${number}"]`
+        );
+    }
+
+    // Ručno označavanje polja
+    function toggleMark(number) {
+        if (gameFinished) return;
+
+        const cell = getCell(number);
+
+        if (markedNumbers.has(number)) {
+            markedNumbers.delete(number);
+            cell.classList.remove("marked");
+        } else {
+            markedNumbers.add(number);
+            cell.classList.add("marked");
+        }
+
+        checkBingo();
+    }
+
+    // Izvlačenje nasumičnog broja
+    function drawNumber() {
+        if (gameFinished) return;
+
+        const available = [];
+
+        for (let number = 1; number <= 75; number++) {
+            if (!drawnNumbers.includes(number)) {
+                available.push(number);
+            }
+        }
+
+        if (available.length === 0) {
+            document.getElementById("gameStatus").textContent = "Završena";
+            return;
+        }
+
+        const randomIndex = Math.floor(Math.random() * available.length);
+        const number = available[randomIndex];
+
+        drawnNumbers.push(number);
+        markedNumbers.add(number);
+
+        const cell = getCell(number);
+
+        if (cell) {
+            cell.classList.add("marked");
+        }
+
+        showDrawnNumber(number);
+        updateHistory();
+        updateStats();
+        checkBingo();
+    }
+
+    // Prikaz izvučenog broja i pripadajućeg slova
+    function showDrawnNumber(number) {
+        const range = ranges.find(
+            item => number >= item.min && number <= item.max
+        );
+
+        const ball = document.getElementById("lastNumber");
+
+        ball.textContent = number;
+        ball.classList.remove("animate");
+
+        void ball.offsetWidth;
+
+        ball.classList.add("animate");
+
+        document.getElementById("lastLetter").textContent =
+            range.letter + " – " + number;
+    }
+
+    // Automatsko označavanje izvučenih brojeva
+    function autoMark() {
+        if (gameFinished) return;
+
+        drawnNumbers.forEach(number => {
+            markedNumbers.add(number);
+
+            const cell = getCell(number);
+
+            if (cell) {
+                cell.classList.add("marked");
+            }
+        });
+
+        checkBingo();
+    }
+
+    // Provjera horizontalnih, vertikalnih i dijagonalnih kombinacija
+    function checkBingo() {
+        const lines = [];
+
+        for (let row = 0; row < 5; row++) {
+            const line = [];
+
+            for (let col = 0; col < 5; col++) {
+                line.push(row * 5 + col);
+            }
+
+            lines.push(line);
+        }
+
+        for (let col = 0; col < 5; col++) {
+            const line = [];
+
+            for (let row = 0; row < 5; row++) {
+                line.push(row * 5 + col);
+            }
+
+            lines.push(line);
+        }
+
+        lines.push([0, 6, 12, 18, 24]);
+        lines.push([4, 8, 12, 16, 20]);
+
+        const winning = lines.find(line => {
+            return line.every(index => {
+                if (index === 12) return true;
+
+                const cell = grid.children[5 + index];
+
+                return cell && cell.classList.contains("marked");
+            });
+        });
+
+        if (winning) {
+            finishGame(winning);
+        }
+    }
+
+    // Završetak igre
+    function finishGame(line) {
+        if (gameFinished) return;
+
+        gameFinished = true;
+        winningLine = line;
+
+        line.forEach(index => {
+            const cell = grid.children[5 + index];
+
+            if (cell) {
+                cell.classList.add("win-cell");
+            }
+        });
+
+        document.getElementById("bingoMessage").textContent =
+            "🎉 BINGO! Čestitamo! Ostvarila si pobjedničku kombinaciju!";
+
+        document.getElementById("bingoMessage").classList.add("show");
+        document.getElementById("gameStatus").textContent = "Pobjeda";
+        document.getElementById("drawButton").disabled = true;
+    }
+
+    // Historija izvučenih brojeva
+    function updateHistory() {
+        historyList.innerHTML = "";
+
+        if (drawnNumbers.length === 0) {
+            historyList.innerHTML =
+                '<span class="empty-history">Još nema izvučenih brojeva.</span>';
+        } else {
+            drawnNumbers.forEach(number => {
+                const ball = document.createElement("div");
+                ball.className = "history-ball";
+                ball.textContent = number;
+
+                historyList.appendChild(ball);
+            });
+        }
+
+        document.getElementById("historyCount").textContent =
+            drawnNumbers.length + " brojeva";
+    }
+
+    // Ažuriranje statistike
+    function updateStats() {
+        document.getElementById("drawCount").textContent =
+            drawnNumbers.length;
+
+        document.getElementById("remainingCount").textContent =
+            75 - drawnNumbers.length;
+    }
+
+    // Pokretanje nove igre
+    function newGame() {
+        drawnNumbers = [];
+        markedNumbers = new Set(["FREE"]);
+        winningLine = null;
+        gameFinished = false;
+
+        generateCard();
+
+        document.getElementById("lastNumber").textContent = "–";
+        document.getElementById("lastLetter").textContent =
+            "Čekamo prvi broj...";
+
+        document.getElementById("bingoMessage").textContent = "";
+        document.getElementById("bingoMessage").classList.remove("show");
+
+        document.getElementById("gameStatus").textContent = "Aktivna";
+        document.getElementById("drawButton").disabled = false;
+
+        updateHistory();
+        updateStats();
+    }
+
+    // Pokretanje igre prilikom otvaranja stranice
+    newGame();
+</script>
+
+</body>
+</html>
