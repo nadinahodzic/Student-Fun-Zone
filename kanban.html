@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanban Board | IPI Akademija</title>
+
+<link rel="stylesheet" href="css/izgled.css">
+<link rel="icon" href="favicon.ico">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+.kanban-page {
+    max-width: 1350px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.kanban-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.kanban-heading h1 {
+    color: #292929;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.kanban-heading p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.kanban-toolbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px;
+    margin-bottom: 22px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+}
+
+.kanban-toolbar button {
+    border: none;
+    background: #b90e18;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: Verdana, sans-serif;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.kanban-toolbar button:hover {
+    background: #850a12;
+    transform: translateY(-2px);
+}
+
+.kanban-toolbar .secondary-button {
+    background: #e9e4e2;
+    color: #333;
+}
+
+.kanban-toolbar .secondary-button:hover {
+    background: #d8ceca;
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.kanban-column {
+    background: #f5f1ef;
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 430px;
+    border-top: 5px solid #b90e18;
+    transition: background 0.2s;
+}
+
+.kanban-column:nth-child(2) {
+    border-top-color: #c28b42;
+}
+
+.kanban-column:nth-child(3) {
+    border-top-color: #638b70;
+}
+
+.kanban-column.drag-over {
+    background: #eee2dd;
+}
+
+.column-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.column-heading h2 {
+    color: #333;
+    font-size: 17px;
+    margin: 0;
+}
+
+.task-count {
+    background: white;
+    color: #555;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.task-list {
+    min-height: 330px;
+}
+
+.task-card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.07);
+    cursor: grab;
+    border-left: 4px solid #b90e18;
+    transition: 0.2s;
+    overflow-wrap: anywhere;
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card.dragging {
+    opacity: 0.4;
+    transform: scale(0.98);
+}
+
+.task-card h3 {
+    color: #333;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.task-card p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+    white-space: pre-wrap;
+}
+
+.task-priority {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.priority-high {
+    background: #f8d9d9;
+    color: #a12626;
+}
+
+.priority-medium {
+    background: #fff0d0;
+    color: #94620c;
+}
+
+.priority-low {
+    background: #dcefe1;
+    color: #39724a;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.task-actions button {
+    border: none;
+    border-radius: 5px;
+    padding: 6px 9px;
+    cursor: pointer;
+    font-size: 11px;
+    background: #eee9e6;
+    color: #444;
+}
+
+.task-actions button:hover {
+    background: #ded5d0;
+}
+
+.task-actions .delete-task {
+    background: #f8dddd;
+    color: #a12626;
+}
+
+.task-actions .delete-task:hover {
+    background: #efc4c4;
+}
+
+.empty-column {
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    padding: 35px 10px;
+    border: 1px dashed #d5c8c2;
+    border-radius: 8px;
+}
+
+.kanban-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 27px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-box h2 {
+    color: #333;
+    margin: 0 0 20px;
+}
+
+.modal-box label {
+    display: block;
+    color: #555;
+    font-size: 13px;
+    margin: 12px 0 6px;
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: Verdana, sans-serif;
+    font-size: 13px;
+}
+
+.modal-box textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    background: #b90e18;
+    color: white;
+    cursor: pointer;
+}
+
+.modal-actions .cancel-button {
+    background: #777;
+}
+
+.email-description {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media(max-width: 900px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .kanban-column {
+        min-height: 250px;
+    }
+
+    .task-list {
+        min-height: 140px;
+    }
+}
+
+@media(max-width: 600px) {
+    .kanban-page {
+        padding: 10px;
+    }
+
+    .kanban-heading h1 {
+        font-size: 27px;
+    }
+
+    .kanban-toolbar {
+        padding: 12px;
+    }
+
+    .kanban-toolbar button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .modal-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">
+        <img src="slike/logo-ipi.png" alt="IPI Akademija">
+    </a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="kanban-page">
+
+    <section class="kanban-heading">
+        <h1>Kanban Board</h1>
+        <p>
+            Organizujte svoje obaveze, pratite napredak i jednostavno
+            upravljajte zadacima na jednom mjestu.
+        </p>
+    </section>
+
+    <section class="kanban-toolbar">
+        <button onclick="openTaskModal()">+ Dodaj zadatak</button>
+        <button class="secondary-button" onclick="exportPNG()">Snimi kao PNG</button>
+        <button class="secondary-button" onclick="exportPDF()">Snimi kao PDF</button>
+        <button class="secondary-button" onclick="openEmail()">Pošalji mailom</button>
+        <button class="secondary-button" onclick="clearBoard()">Očisti ploču</button>
+    </section>
+
+    <section class="kanban-board" id="kanbanBoard">
+
+        <div class="kanban-column" data-status="todo">
+            <div class="column-heading">
+                <h2>Za uraditi</h2>
+                <span class="task-count" id="count-todo">0</span>
+            </div>
+            <div class="task-list" id="todo"></div>
+        </div>
+
+        <div class="kanban-column" data-status="progress">
+            <div class="column-heading">
+                <h2>U toku</h2>
+                <span class="task-count" id="count-progress">0</span>
+            </div>
+            <div class="task-list" id="progress"></div>
+        </div>
+
+        <div class="kanban-column" data-status="done">
+            <div class="column-heading">
+                <h2>Završeno</h2>
+                <span class="task-count" id="count-done">0</span>
+            </div>
+            <div class="task-list" id="done"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Popup za dodavanje i uređivanje zadatka -->
+<div class="kanban-modal" id="taskModal">
+    <div class="modal-box">
+        <h2 id="taskModalTitle">Novi zadatak</h2>
+
+        <form id="taskForm">
+
+            <label for="taskTitle">Naziv zadatka</label>
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Unesite naziv zadatka"
+                maxlength="70"
+                required
+            >
+
+            <label for="taskDescription">Opis zadatka</label>
+            <textarea
+                id="taskDescription"
+                placeholder="Dodajte detalje zadatka..."
+                maxlength="500"
+            ></textarea>
+
+            <label for="taskPriority">Prioritet</label>
+            <select id="taskPriority">
+                <option value="low">Nizak</option>
+                <option value="medium" selected>Srednji</option>
+                <option value="high">Visok</option>
+            </select>
+
+            <label for="taskStatus">Status zadatka</label>
+            <select id="taskStatus">
+                <option value="todo">Za uraditi</option>
+                <option value="progress">U toku</option>
+                <option value="done">Završeno</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="submit">Sačuvaj</button>
+                <button type="button" class="cancel-button" onclick="closeTaskModal()">Poništi</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Popup za e-mail -->
+<div class="kanban-modal" id="emailModal">
+    <div class="modal-box">
+        <h2>Pošalji Kanban Board</h2>
+
+        <p class="email-description">
+            Unesite e-mail adresu na koju želite poslati poruku.
+        </p>
+
+        <form id="emailForm">
+            <label for="emailAddress">E-mail adresa</label>
+            <input
+                type="email"
+                id="emailAddress"
+                placeholder="Unesite e-mail adresu"
+                required
+            >
+
+            <div class="modal-actions">
+                <button type="submit">Pošalji</button>
+                <button type="button" class="cancel-button" onclick="closeEmail()">Poništi</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>
+
+<script>
+const STORAGE_KEY = "ipi-kanban-board";
+
+let tasks = [];
+let editingTaskId = null;
+let draggedTaskId = null;
+
+const taskModal = document.getElementById("taskModal");
+const taskForm = document.getElementById("taskForm");
+
+const columns = ["todo", "progress", "done"];
+
+function saveTasks() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function loadTasks() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        tasks = saved ? JSON.parse(saved) : [];
+
+        if (!Array.isArray(tasks)) {
+            tasks = [];
+        }
+    } catch (error) {
+        tasks = [];
+        console.error("Greška pri učitavanju zadataka:", error);
+    }
+
+    renderTasks();
+}
+
+function renderTasks() {
+    columns.forEach(status => {
+        document.getElementById(status).innerHTML = "";
+    });
+
+    tasks.forEach(task => {
+        const column = document.getElementById(task.status);
+
+        if (!column) return;
+
+        const card = document.createElement("article");
+        card.className = "task-card";
+        card.draggable = true;
+        card.dataset.id = task.id;
+
+        card.addEventListener("dragstart", function(event) {
+            draggedTaskId = task.id;
+            card.classList.add("dragging");
+
+            event.dataTransfer.effectAllowed = "move";
+            event.dataTransfer.setData("text/plain", String(task.id));
+        });
+
+        card.addEventListener("dragend", function() {
+            card.classList.remove("dragging");
+            draggedTaskId = null;
+
+            document.querySelectorAll(".kanban-column").forEach(column => {
+                column.classList.remove("drag-over");
+            });
+        });
+
+        const title = document.createElement("h3");
+        title.textContent = task.title;
+
+        const description = document.createElement("p");
+        description.textContent = task.description || "Bez dodatnog opisa.";
+
+        const priority = document.createElement("span");
+        priority.className = "task-priority priority-" + task.priority;
+
+        const priorityNames = {
+            low: "Nizak prioritet",
+            medium: "Srednji prioritet",
+            high: "Visok prioritet"
+        };
+
+        priority.textContent = priorityNames[task.priority] || "Srednji prioritet";
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "Uredi";
+        editButton.addEventListener("click", function() {
+            editTask(task.id);
+        });
+
+        const moveButton = document.createElement("button");
+        moveButton.type = "button";
+        moveButton.textContent = "Promijeni status";
+        moveButton.addEventListener("click", function() {
+            moveTask(task.id);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Obriši";
+        deleteButton.className = "delete-task";
+        deleteButton.addEventListener("click", function() {
+            deleteTask(task.id);
+        });
+
+        actions.append(editButton, moveButton, deleteButton);
+        card.append(title, description, priority, actions);
+        column.appendChild(card);
+    });
+
+    columns.forEach(status => {
+        const count = tasks.filter(task => task.status === status).length;
+
+        document.getElementById("count-" + status).textContent = count;
+
+        if (count === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-column";
+            empty.textContent = "Nema zadataka u ovoj koloni.";
+            document.getElementById(status).appendChild(empty);
+        }
+    });
+}
+
+function openTaskModal() {
+    editingTaskId = null;
+    taskForm.reset();
+
+    document.getElementById("taskModalTitle").textContent = "Novi zadatak";
+    document.getElementById("taskStatus").value = "todo";
+    document.getElementById("taskPriority").value = "medium";
+
+    taskModal.style.display = "flex";
+    document.getElementById("taskTitle").focus();
+}
+
+function closeTaskModal() {
+    taskModal.style.display = "none";
+}
+
+taskForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("taskTitle").value.trim();
+    const description = document.getElementById("taskDescription").value.trim();
+    const priority = document.getElementById("taskPriority").value;
+    const status = document.getElementById("taskStatus").value;
+
+    if (!title) {
+        alert("Unesite naziv zadatka.");
+        return;
+    }
+
+    if (editingTaskId !== null) {
+        const task = tasks.find(item => item.id === editingTaskId);
+
+        if (task) {
+            task.title = title;
+            task.description = description;
+            task.priority = priority;
+            task.status = status;
+        }
+    } else {
+        tasks.push({
+            id: Date.now() + Math.random(),
+            title: title,
+            description: description,
+            priority: priority,
+            status: status
+        });
+    }
+
+    saveTasks();
+    renderTasks();
+    closeTaskModal();
+});
+
+function editTask(id) {
+    const task = tasks.find(item => item.id === id);
+
+    if (!task) return;
+
+    editingTaskId = id;
+
+    document.getElementById("taskModalTitle").textContent = "Uredi zadatak";
+    document.getElementById("taskTitle").value = task.title;
+    document.getElementById("taskDescription").value = task.description;
+    document.getElementById("taskPriority").value = task.priority;
+    document.getElementById("taskStatus").value = task.status;
+
+    taskModal.style.display = "flex";
+    document.getElementById("taskTitle").focus();
+}
+
+function deleteTask(id) {
+    if (!confirm("Da li ste sigurni da želite obrisati ovaj zadatak?")) {
+        return;
+    }
+
+    tasks = tasks.filter(task => task.id !== id);
+
+    saveTasks();
+    renderTasks();
+}
+
+function moveTask(id) {
+    const task = tasks.find(item => item.id === id);
+
+    if (!task) return;
+
+    const currentIndex = columns.indexOf(task.status);
+    task.status = columns[(currentIndex + 1) % columns.length];
+
+    saveTasks();
+    renderTasks();
+}
+
+document.querySelectorAll(".kanban-column").forEach(column => {
+    column.addEventListener("dragover", function(event) {
+        event.preventDefault();
+        column.classList.add("drag-over");
+    });
+
+    column.addEventListener("dragleave", function(event) {
+        if (!column.contains(event.relatedTarget)) {
+            column.classList.remove("drag-over");
+        }
+    });
+
+    column.addEventListener("drop", function(event) {
+        event.preventDefault();
+        column.classList.remove("drag-over");
+
+        const id = Number(event.dataTransfer.getData("text/plain")) || draggedTaskId;
+        const task = tasks.find(item => item.id === id);
+
+        if (!task) return;
+
+        task.status = column.dataset.status;
+
+        saveTasks();
+        renderTasks();
+    });
+});
+
+function clearBoard() {
+    if (!tasks.length) {
+        alert("Ploča je već prazna.");
+        return;
+    }
+
+    if (!confirm("Da li ste sigurni da želite obrisati sve zadatke?")) {
+        return;
+    }
+
+    tasks = [];
+    saveTasks();
+    renderTasks();
+}
+
+async function captureBoard() {
+    const board = document.getElementById("kanbanBoard");
+
+    return await html2canvas(board, {
+        scale: 2,
+        backgroundColor: "#ffffff"
+    });
+}
+
+async function exportPNG() {
+    try {
+        const canvas = await captureBoard();
+
+        const link = document.createElement("a");
+        link.download = "IPI-Kanban-Board.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+    } catch (error) {
+        alert("Greška prilikom snimanja PNG datoteke.");
+        console.error(error);
+    }
+}
+
+async function exportPDF() {
+    try {
+        const canvas = await captureBoard();
+        const image = canvas.toDataURL("image/png");
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("landscape", "mm", "a4");
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        const margin = 10;
+
+        const ratio = Math.min(
+            (pageWidth - margin * 2) / canvas.width,
+            (pageHeight - margin * 2) / canvas.height
+        );
+
+        const width = canvas.width * ratio;
+        const height = canvas.height * ratio;
+
+        pdf.addImage(
+            image,
+            "PNG",
+            (pageWidth - width) / 2,
+            (pageHeight - height) / 2,
+            width,
+            height
+        );
+
+        pdf.save("IPI-Kanban-Board.pdf");
+
+    } catch (error) {
+        alert("Greška prilikom izrade PDF datoteke.");
+        console.error(error);
+    }
+}
+
+function openEmail() {
+    document.getElementById("emailModal").style.display = "flex";
+    document.getElementById("emailAddress").focus();
+}
+
+function closeEmail() {
+    document.getElementById("emailModal").style.display = "none";
+}
+
+document.getElementById("emailForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("emailAddress").value.trim();
+
+    const subject = encodeURIComponent("IPI Akademija - Kanban Board");
+
+    const body = encodeURIComponent(
+        "Poštovani,\n\n" +
+        "Šaljem vam poruku u vezi sa Kanban Board pločom kreiranom " +
+        "u okviru Student Fun Zone projekta.\n\n" +
+        "Srdačan pozdrav."
+    );
+
+    window.location.href =
+        "mailto:" + encodeURIComponent(email) +
+        "?subject=" + subject +
+        "&body=" + body;
+
+    closeEmail();
+});
+
+document.getElementById("taskModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeTaskModal();
+    }
+});
+
+document.getElementById("emailModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeEmail();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeTaskModal();
+        closeEmail();
+    }
+});
+
+loadTasks();
+</script>
+
+</body>
+</html>
