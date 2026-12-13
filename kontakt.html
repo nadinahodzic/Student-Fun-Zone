@@ -1,38 +1,137 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Kursevi IPI</title>
-		 <link rel="stylesheet" href="css/izgled.css" type="text/css" />
-        <link rel="icon" href="favicon.ico" />
-    </head>
-    <body>
-        <header>
-			<a href="index.html">
-				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
-			</a>
-			<nav>
-				<ul>
-					<li><a href="index.html">O kursevima</a></li>
-					<li><a href="popis.html">Popis kurseva</a></li>
-					<li><a href="raspored.html">Raspored kurseva</a></li>
-					<li><a href="StudentFunZone.html">Student Fun Zone</a></li>
-					<li><a href="kontakt.html">Kontakt</a></li>
-				</ul>
-			</nav>
-		</header>
-		<article>
-			<h2>Kontakt</h2>      
-			<img src="slike/srce.jpg" alt="Srce">
-			<p>Do IPI-ja se može doći javnim gradskim prevozom ili taksijem.</p>
-			<p>Naša adresa je:</p>
-			<p>Sveučilišni računski centar<br>
-				Kulina bana br. 2 (Skver)<br>
-				Tuzla<br>
-				75000<br>
-				Bosna i Hercegovina<br>
-				<a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p>
-        </article>
-        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
-    </body>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | IPI Akademija Tuzla</title>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="ipi-brand">
+        <img src="slike/logo-ipi.png" alt="Logo IPI Akademije">
+    </a>
+
+    <nav aria-label="Glavna navigacija">
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="contact-page">
+
+    <section class="contact-intro">
+        <span class="intro-label">✦ IPI AKADEMIJA · LOKACIJA I KOMUNIKACIJA</span>
+        <h1>Kontakt</h1>
+        <p>Javite nam se ili nas posjetite na našoj lokaciji.</p>
+    </section>
+
+    <section class="contact-overview">
+
+        <div class="contact-image">
+            <img src="slike/ipi-zgrada.webp"
+                 alt="Zgrada IPI Akademije u Tuzli">
+
+            <div class="contact-image-caption">
+                <span>⌖</span>
+                <p>Posjetite nas na našoj lokaciji u Tuzli.</p>
+            </div>
+        </div>
+
+        <div class="contact-information">
+
+            <div class="contact-address-heading">
+                <span class="contact-icon">⌖</span>
+                <span>Naša adresa je:</span>
+            </div>
+
+            <h2>IPI Akademija</h2>
+
+            <p class="contact-address">
+                Kulina bana br. 2 (Skver)<br>
+                75000 Tuzla<br>
+                Bosna i Hercegovina
+            </p>
+
+            <div class="contact-details">
+
+                <a href="tel:+38735258454" class="contact-detail">
+                    <span>☎</span>
+                    <p>+387 35 258 454</p>
+                </a>
+
+                <a href="mailto:info@ipi-akademija.ba" class="contact-detail">
+                    <span>✉</span>
+                    <p>info@ipi-akademija.ba</p>
+                </a>
+
+                <div class="contact-detail">
+                    <span>◷</span>
+                    <p>Radno vrijeme: Pon - Pet 08:00 - 16:00</p>
+                </div>
+
+            </div>
+
+            <a href="mailto:info@ipi-akademija.ba?subject=Upit%20za%20kurseve"
+               class="contact-button">
+                Pošalji upit <span>→</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="contact-extra">
+
+        <div class="contact-extra-card">
+            <span>🚍</span>
+            <h3>Kako do nas?</h3>
+            <p>
+                Do IPI-ja se može doći javnim gradskim prevozom
+                ili taksijem.
+            </p>
+        </div>
+
+        <div class="contact-extra-card">
+            <span>✉</span>
+            <h3>Pišite nam</h3>
+            <p>
+                Za sva pitanja i dodatne informacije možete nam
+                se obratiti putem e-maila.
+            </p>
+            <a href="mailto:info@ipi-akademija.ba">
+                Pošaljite e-mail →
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>
+
+</body>
 </html>

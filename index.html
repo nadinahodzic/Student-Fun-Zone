@@ -1,47 +1,177 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Kursevi IPI</title>
-		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
-        <link rel="icon" href="favicon.ico" />
-    </head>
-    <body>
-		<header>
-			<a href="index.html">
-				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
-			</a>
-			<nav>
-				<ul>
-					<li><a href="index.html">O kursevima</a></li>
-					<li><a href="popis.html">Popis kurseva</a></li>
-					<li><a href="raspored.html">Raspored kurseva</a></li>
-					<li><a href="StudentFunZone.htmlStudent Fun Zone</a></li>
-					<li><a href="kontakt.html">Kontakt</a></li>
-				</ul>
-			</nav>
-		</header>
-		<article>
-			<h2>O kursevima</h2>
-			<img src="slike/tecajevi1.png" alt="Kursevi IPI">
-			<p><a href="http://ipi-akademija.ba/" target="_blank">IPI akademija</a> više od pet godina održava stručne kurseve iz područja ICT-a.</p>
-			<p><strong>Kursevi IPI</strong> namijenjeni su svima zainteresiranima za stjecanje osnovnih znanja o upotrebi informacijsko-komunikacijskih tehnologija.</p>
-			<p>
-				Kursevi su podijeljeni u nekoliko skupina:
-				<ul>
-					<li>kursevi iz osnova upotrebe računara i <a href="http://hr.wikipedia.org/wiki/Internet" target="_blank">Interneta</a></li>
-					<li>kursevi o <em>web</em>-tehnologijama, izradi <em>web</em>-stranica i <em>web</em>-sjedišta</li>
-					<li>kursevi o informatičkoj sigurnosti</li>
-					<li>uvodni kursevi o <a href="http://www.linux.com" target="_blank">Linuxu</a> i drugi.</li>
-				</ul>
-			</p>
-			<p>Kursevi se održavaju u moderno opremljenim, klimatiziranim učionicama veličine 50m<sup>2</sup>.</p>
-			<p>Na osnovne kurseve mogu se prijaviti svi zainteresirani polaznici. Za polaznike koji su članovi akademske zajednice (studenti, nastavnici te uposlenici visokih učilišta i javnih znanstvenih instituta) osigurane su posebne pogodnosti (znatno niže cijene ili <strong>besplatni kursevi</strong>), a neke od pogodnosti primjenjuju se i na polaznike koji nisu članovi akademske zajednice. I za nezaposlene su osigurani popusti za pohađanje kurseva.</p>
-			<p>Objavljen je <a href="raspored.html">raspored kurseva</a> za tekući mjesec.</p>
-			<p>Za sva pitanja vezano za kurseve obratite se na <em>e-mail</em> adresu <a href="mailto:info@ ipi-akademija.ba ">info@ipi-akademija.ba </a>.</p>
-			
-			
-        </article>
-        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
-    </body>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursevi IPI | IPI Akademija Tuzla</title>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="ipi-brand">
+        <img src="slike/logo-ipi.png" alt="Logo IPI Akademije">
+    </a>
+
+    <nav aria-label="Glavna navigacija">
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="courses-page">
+
+    <section class="courses-intro">
+        <span class="intro-label">✦ IPI AKADEMIJA · EDUKACIJA I USAVRŠAVANJE</span>
+        <h1>O kursevima</h1>
+        <p>
+            Saznajte više o našim stručnim ICT edukacijama i programima
+            prilagođenim vašem napretku.
+        </p>
+    </section>
+
+    <section class="courses-overview">
+
+        <div class="courses-image">
+            <img src="slike/ipi-studenti.png"
+                 alt="Studenti IPI Akademije tokom edukacije">
+            <span class="image-decoration">〈 / 〉</span>
+        </div>
+
+        <div class="courses-information">
+
+            <div class="info-highlight">
+                <span class="info-icon">♙</span>
+                <p>
+                    IPI akademija više od pet godina održava stručne
+                    kurseve iz područja ICT-a.
+                </p>
+            </div>
+
+            <h2>Znanje koje otvara nove mogućnosti</h2>
+
+            <p class="courses-description">
+                <strong>Kursevi IPI</strong> namijenjeni su svima
+                zainteresiranima za stjecanje osnovnih znanja o upotrebi
+                informacijsko-komunikacijskih tehnologija.
+            </p>
+
+            <h3>Naši programi obuhvataju:</h3>
+
+            <div class="course-list">
+
+                <div class="course-item">
+                    <span>▣</span>
+                    <p>Osnovna upotreba računara i Interneta</p>
+                </div>
+
+                <div class="course-item">
+                    <span>〈 / 〉</span>
+                    <p>Web tehnologije, izrada web-stranica i web-sjedišta</p>
+                </div>
+
+                <div class="course-item">
+                    <span>◈</span>
+                    <p>Informatička sigurnost i zaštita podataka</p>
+                </div>
+
+                <div class="course-item">
+                    <span>♧</span>
+                    <p>Uvodni kursevi o Linuxu i drugi specijalizirani programi</p>
+                </div>
+
+            </div>
+
+            <div class="info-highlight second-highlight">
+                <span class="info-icon">✦</span>
+                <div>
+                    <strong>Moderno opremljene učionice</strong>
+                    <p>
+                        Kursevi se održavaju u klimatiziranim učionicama
+                        veličine 50 m².
+                    </p>
+                </div>
+            </div>
+
+            <a href="kontakt.html" class="apply-button">
+                Prijavite se na kurs <span>→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="courses-benefits">
+
+        <div class="benefit-card">
+            <span>🎓</span>
+            <h3>Pogodnosti za studente</h3>
+            <p>
+                Za članove akademske zajednice osigurane su posebne
+                pogodnosti, niže cijene ili besplatni kursevi.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <span>✦</span>
+            <h3>Popusti za polaznike</h3>
+            <p>
+                Pogodnosti su dostupne i drugim zainteresiranim
+                polaznicima, uključujući nezaposlene osobe.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <span>▤</span>
+            <h3>Raspored kurseva</h3>
+            <p>
+                Pogledajte aktuelni raspored i pronađite program
+                koji odgovara vašim interesovanjima.
+            </p>
+            <a href="raspored.html">Pogledaj raspored →</a>
+        </div>
+
+    </section>
+
+    <section class="courses-contact">
+        <div>
+            <span>IMATE PITANJA?</span>
+            <h2>Tu smo da vam pomognemo.</h2>
+            <p>
+                Za dodatne informacije o kursevima kontaktirajte nas
+                putem e-maila.
+            </p>
+        </div>
+
+        <a href="mailto:info@ipi-akademija.ba">
+            info@ipi-akademija.ba →
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>
+
+</body>
 </html>

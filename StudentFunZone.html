@@ -4,26 +4,548 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Fun Zone | IPI Akademija</title>
+    <meta name="description" content="Student Fun Zone - kreativni i interaktivni sadržaji za studente IPI Akademije Tuzla.">
+
+    <title>Student Fun Zone | IPI Akademija Tuzla</title>
+
     <link rel="stylesheet" href="css/izgled.css">
     <link rel="icon" href="favicon.ico">
+
+    <style>
+        /* OSNOVNI IZGLED STRANICE */
+        body {
+            background: #f5f6fa;
+            color: #26364b;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /* ZAGLAVLJE */
+        body > header {
+            width: 92%;
+            max-width: 1450px;
+            min-height: 115px;
+            margin: 25px auto 0;
+            padding: 15px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid #edf0f4;
+            border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(32, 47, 68, 0.07);
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ipi-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .ipi-brand img {
+            display: block;
+            width: 305px;
+            max-width: 100%;
+            height: auto;
+            margin: 0;
+            object-fit: contain;
+        }
+
+        body > header nav {
+            margin-left: auto;
+        }
+
+        body > header nav ul {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        body > header nav ul li {
+            position: relative;
+        }
+
+        body > header nav ul li a {
+            display: block;
+            padding: 13px 14px;
+            border-radius: 9px;
+            color: #303b4c;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.25px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        body > header nav ul li a:hover {
+            color: #ad1420;
+            background: #f9edef;
+        }
+
+        body > header nav ul li.dropdown > a {
+            background: #f3f4f8;
+            color: #ad1420;
+        }
+
+        body > header nav ul li.dropdown > a:hover {
+            background: #f8e7e9;
+        }
+
+        /* PADAJUĆI MENI */
+        body > header nav ul li.dropdown ul.dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 205px;
+            padding: 8px;
+            margin: 0;
+            background: #ffffff;
+            border: 1px solid #edf0f4;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(32, 47, 68, 0.13);
+            z-index: 100;
+        }
+
+        body > header nav ul li.dropdown:hover ul.dropdown-menu,
+        body > header nav ul li.dropdown:focus-within ul.dropdown-menu {
+            display: block;
+        }
+
+        body > header nav ul li.dropdown ul.dropdown-menu li a {
+            padding: 11px 13px;
+            border-radius: 7px;
+            font-size: 12px;
+            text-transform: none;
+        }
+
+        /* GLAVNI DIO */
+        .fun-zone {
+            width: 92%;
+            max-width: 1450px;
+            margin: 0 auto;
+            padding: 65px 35px 80px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* UVODNI DIO */
+        .fun-hero {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto 65px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .fun-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 17px;
+            margin-bottom: 20px;
+            color: #a91420;
+            background: #f9e9eb;
+            border: 1px solid #f1d9dc;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+        }
+
+        .fun-hero h1 {
+            margin: 0 0 17px;
+            color: #263951;
+            font-size: clamp(38px, 5vw, 57px);
+            line-height: 1.12;
+            font-weight: 800;
+            letter-spacing: -1.8px;
+        }
+
+        .fun-hero h1 span {
+            color: #ad1420;
+        }
+
+        .fun-hero p {
+            max-width: 690px;
+            margin: 0 auto;
+            color: #737d8b;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .fun-intro {
+            display: inline-block;
+            margin-top: 25px;
+            color: #59677a;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+        /* UKRASNI ELEMENTI */
+        .fun-decoration {
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.75;
+            font-size: 42px;
+            user-select: none;
+        }
+
+        .decoration-left {
+            top: 15px;
+            left: -210px;
+            transform: rotate(-12deg);
+        }
+
+        .decoration-right {
+            top: 0;
+            right: -210px;
+            transform: rotate(12deg);
+        }
+
+        /* NASLOV AKTIVNOSTI */
+        .activities-heading {
+            max-width: 1200px;
+            margin: 0 auto 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+        }
+
+        .activities-heading h2 {
+            margin: 0;
+            color: #263951;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .activities-heading p {
+            margin: 0;
+            color: #858d99;
+            font-size: 12px;
+        }
+
+        /* KARTICE */
+        .activities {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .activity-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 255px;
+            padding: 27px;
+            overflow: hidden;
+            border: 1px solid #e8eaf0;
+            border-radius: 17px;
+            background: #ffffff;
+            box-shadow: 0 7px 24px rgba(36, 53, 76, 0.045);
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+        }
+
+        .activity-card::after {
+            content: "";
+            position: absolute;
+            width: 125px;
+            height: 125px;
+            right: -55px;
+            top: -60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            transition: transform 0.3s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 16px 35px rgba(36, 53, 76, 0.11);
+            border-color: #d7dce7;
+        }
+
+        .activity-card:hover::after {
+            transform: scale(1.5);
+        }
+
+        .activity-card:nth-child(1) {
+            background: linear-gradient(135deg, #ffffff 55%, #f8e9ec);
+        }
+
+        .activity-card:nth-child(2) {
+            background: linear-gradient(135deg, #ffffff 45%, #f5eafa);
+        }
+
+        .activity-card:nth-child(3) {
+            background: linear-gradient(135deg, #ffffff 45%, #eaf2fc);
+        }
+
+        .activity-card:nth-child(4) {
+            background: linear-gradient(135deg, #ffffff 45%, #e9f5f1);
+        }
+
+        .activity-card:nth-child(5) {
+            background: linear-gradient(135deg, #ffffff 45%, #fff3e5);
+        }
+
+        .activity-card:nth-child(6) {
+            background: linear-gradient(135deg, #ffffff 45%, #e9f0fb);
+        }
+
+        .activity-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 17px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 5px 14px rgba(36, 53, 76, 0.06);
+            font-size: 30px;
+            transition: transform 0.25s ease;
+        }
+
+        .activity-card:hover .activity-icon {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .activity-card h2 {
+            margin: 0 0 11px;
+            color: #263951;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .activity-card p {
+            margin: 0 0 25px;
+            color: #737d8b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .activity-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            align-self: flex-start;
+            margin-top: auto;
+            padding: 10px 15px;
+            border: 1px solid #e5e7ec;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.78);
+            color: #a91420;
+            font-size: 12px;
+            font-weight: 800;
+            transition: background 0.2s ease,
+                        color 0.2s ease,
+                        border-color 0.2s ease;
+        }
+
+        .activity-card:hover .activity-link {
+            color: #ffffff;
+            background: #ad1420;
+            border-color: #ad1420;
+        }
+
+        /* DONJI POZIVNI DIO */
+        .fun-bottom {
+            max-width: 1200px;
+            margin: 55px auto 0;
+            padding: 28px 30px;
+            border: 1px solid #e8eaf0;
+            border-radius: 16px;
+            background: #ffffff;
+            text-align: center;
+            box-shadow: 0 7px 24px rgba(36, 53, 76, 0.035);
+        }
+
+        .fun-bottom strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #263951;
+            font-size: 16px;
+        }
+
+        .fun-bottom p {
+            margin: 0;
+            color: #77818e;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* PODNOŽJE */
+        body > footer {
+            width: 92%;
+            max-width: 1450px;
+            margin: 0 auto 20px;
+            padding: 23px 15px;
+            border-radius: 0 0 15px 15px;
+            background: #263951;
+            color: #e9edf3;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+            box-sizing: border-box;
+        }
+
+        /* TABLETI */
+        @media (max-width: 1100px) {
+            body > header {
+                justify-content: center;
+            }
+
+            body > header nav {
+                width: 100%;
+                margin: 0;
+            }
+
+            .activities {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .decoration-left {
+                left: -100px;
+            }
+
+            .decoration-right {
+                right: -100px;
+            }
+        }
+
+        /* MOBILNI UREĐAJI */
+        @media (max-width: 650px) {
+            body > header {
+                width: 94%;
+                margin-top: 12px;
+                padding: 15px 10px;
+                gap: 10px;
+            }
+
+            .ipi-brand {
+                justify-content: center;
+            }
+
+            .ipi-brand img {
+                width: 260px;
+            }
+
+            body > header nav ul {
+                gap: 2px;
+            }
+
+            body > header nav ul li a {
+                padding: 10px 8px;
+                font-size: 10px;
+            }
+
+            body > header nav ul li.dropdown ul.dropdown-menu {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .fun-zone {
+                width: 94%;
+                padding: 48px 10px 55px;
+            }
+
+            .fun-hero {
+                margin-bottom: 45px;
+            }
+
+            .fun-hero h1 {
+                font-size: 39px;
+            }
+
+            .fun-hero p {
+                font-size: 13px;
+            }
+
+            .fun-label {
+                font-size: 9px;
+                letter-spacing: 1.2px;
+            }
+
+            .decoration-left,
+            .decoration-right {
+                display: none;
+            }
+
+            .activities-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .activities {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .activity-card {
+                min-height: 225px;
+                padding: 24px;
+            }
+
+            .fun-bottom {
+                margin-top: 35px;
+                padding: 23px 17px;
+            }
+
+            body > footer {
+                width: 94%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .activity-card,
+            .activity-icon,
+            .activity-link {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-    <a href="index.html">
-        <img src="slike/logo-ipi.png" alt="IPI Akademija">
+
+    <a href="index.html" class="ipi-brand">
+        <img src="slike/logo-ipi.png" alt="Internacionalna poslovno-informaciona akademija Tuzla">
     </a>
 
-    <nav>
+    <nav aria-label="Glavna navigacija">
         <ul>
             <li><a href="index.html">O kursevima</a></li>
             <li><a href="popis.html">Popis kurseva</a></li>
             <li><a href="raspored.html">Raspored kurseva</a></li>
 
             <li class="dropdown">
-                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <a href="StudentFunZone.html" aria-haspopup="true">
+                    Student Fun Zone ▾
+                </a>
+
                 <ul class="dropdown-menu">
                     <li><a href="bingo.html">Bingo</a></li>
                     <li><a href="kviz.html">Kviz</a></li>
@@ -37,65 +559,120 @@
             <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
     </nav>
+
 </header>
 
 <main class="fun-zone">
 
     <section class="fun-hero">
-        <span class="fun-label">IPI AKADEMIJA · STUDENTSKI SADRŽAJI</span>
 
-        <h1>Student Fun Zone</h1>
+        <div class="fun-decoration decoration-left" aria-hidden="true">
+            🎮 ✨
+        </div>
+
+        <div class="fun-decoration decoration-right" aria-hidden="true">
+            🧩 💡
+        </div>
+
+        <span class="fun-label">
+            ✦ IPI AKADEMIJA · STUDENTSKI SADRŽAJI
+        </span>
+
+        <h1>
+            Student <span>Fun Zone</span>
+        </h1>
 
         <p>
-            Prostor za kreativnost, zabavu i organizaciju.
-            Istražite interaktivne alate i kreirajte vlastite sadržaje.
+            Dobro došli u prostor namijenjen kreativnosti, učenju i zabavi.
+            Otkrijte interaktivne aktivnosti, razvijajte svoje ideje,
+            provjerite znanje i organizujte svakodnevne obaveze.
         </p>
+
+        <div class="fun-intro">
+            Vaše ideje. Vaša kreativnost. Vaš prostor.
+        </div>
+
     </section>
 
-    <section class="activities">
+    <section aria-labelledby="activities-title">
 
-        <a class="activity-card" href="bingo.html">
-            <div class="activity-icon">🎱</div>
-            <h2>Bingo</h2>
-            <p>Isprobajte svoju sreću kroz zabavnu igru binga.</p>
-            <span class="activity-link">Otvori aktivnost →</span>
-        </a>
+        <div class="activities-heading">
+            <h2 id="activities-title">Otkrijte svoje aktivnosti</h2>
+            <p>Izaberite aktivnost i započnite istraživanje.</p>
+        </div>
 
-        <a class="activity-card" href="kviz.html">
-            <div class="activity-icon">🧠</div>
-            <h2>Kviz</h2>
-            <p>Provjerite svoje znanje i odgovorite na zanimljiva pitanja.</p>
-            <span class="activity-link">Otvori aktivnost →</span>
-        </a>
+        <div class="activities">
 
-        <a class="activity-card" href="whiteboard.html">
-            <div class="activity-icon">✏️</div>
-            <h2>Whiteboard</h2>
-            <p>Zabilježite ideje, misli i kreativne zamisli na interaktivnoj ploči.</p>
-            <span class="activity-link">Otvori aktivnost →</span>
-        </a>
+            <a class="activity-card" href="bingo.html">
+                <div class="activity-icon" aria-hidden="true">🎱</div>
+                <h2>Bingo</h2>
+                <p>
+                    Isprobajte svoju sreću kroz zabavnu igru binga.
+                    Kreirajte karticu i pratite izvučene brojeve.
+                </p>
+                <span class="activity-link">Otvori aktivnost →</span>
+            </a>
 
-        <a class="activity-card" href="visual-board.html">
-            <div class="activity-icon">🖼️</div>
-            <h2>Visual Board</h2>
-            <p>Organizujte fotografije, inspiraciju i vizuelne ideje.</p>
-            <span class="activity-link">Otvori aktivnost →</span>
-        </a>
+            <a class="activity-card" href="kviz.html">
+                <div class="activity-icon" aria-hidden="true">🧠</div>
+                <h2>Kviz</h2>
+                <p>
+                    Provjerite svoje znanje, odgovorite na zanimljiva
+                    pitanja i saznajte koliko ste uspješni.
+                </p>
+                <span class="activity-link">Otvori aktivnost →</span>
+            </a>
 
-        <a class="activity-card" href="kanban.html">
-            <div class="activity-icon">📋</div>
-            <h2>Kanban Board</h2>
-            <p>Planirajte obaveze i pratite napredak svojih zadataka.</p>
-            <span class="activity-link">Otvori aktivnost →</span>
-        </a>
+            <a class="activity-card" href="whiteboard.html">
+                <div class="activity-icon" aria-hidden="true">✏️</div>
+                <h2>Whiteboard</h2>
+                <p>
+                    Zabilježite ideje, pravite skice i izrazite
+                    kreativnost pomoću interaktivne digitalne ploče.
+                </p>
+                <span class="activity-link">Otvori aktivnost →</span>
+            </a>
 
-        <a class="activity-card" href="akvarijum.html">
-            <div class="activity-icon">🐠</div>
-            <h2>Akvarijum</h2>
-            <p>Kreirajte vlastiti podvodni svijet i rasporedite ribice i dekoracije.</p>
-            <span class="activity-link">Otvori aktivnost →</span>
-        </a>
+            <a class="activity-card" href="visual-board.html">
+                <div class="activity-icon" aria-hidden="true">🖼️</div>
+                <h2>Visual Board</h2>
+                <p>
+                    Organizujte fotografije, inspiraciju, bilješke
+                    i vizuelne ideje na jednom mjestu.
+                </p>
+                <span class="activity-link">Otvori aktivnost →</span>
+            </a>
 
+            <a class="activity-card" href="kanban.html">
+                <div class="activity-icon" aria-hidden="true">📋</div>
+                <h2>Kanban Board</h2>
+                <p>
+                    Planirajte obaveze, rasporedite zadatke
+                    i jednostavno pratite svoj napredak.
+                </p>
+                <span class="activity-link">Otvori aktivnost →</span>
+            </a>
+
+            <a class="activity-card" href="akvarijum.html">
+                <div class="activity-icon" aria-hidden="true">🐠</div>
+                <h2>Akvarijum</h2>
+                <p>
+                    Kreirajte vlastiti podvodni svijet, dodajte ribice
+                    i dekoracije te uredite svoj akvarijum.
+                </p>
+                <span class="activity-link">Otvori aktivnost →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="fun-bottom">
+        <strong>Učenje može biti kreativno i zabavno.</strong>
+        <p>
+            Istražujte, stvarajte i učite kroz interaktivne sadržaje
+            Student Fun Zone prostora IPI Akademije Tuzla.
+        </p>
     </section>
 
 </main>

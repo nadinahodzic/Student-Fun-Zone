@@ -1,97 +1,285 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Kursevi IPI</title>
-		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
-        <link rel="icon" href="favicon.ico" />
-    </head>
-    <body>
-        <header>
-			<a href="index.html">
-				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
-			</a>
-			<nav>
-				<ul>
-					<li><a href="index.html">O kursevima</a></li>
-					<li><a href="popis.html">Popis kurseva</a></li>
-					<li><a href="raspored.html">Raspored kurseva</a></li>
-					<li><a href="StudentFunZone.html">Student Fun Zone</a></li>
-					<li><a href="kontakt.html">Kontakt</a></li>
-				</ul>
-			</nav>
-		</header>
-        <article>
-			<h2>Raspored kurseva</h2>
-			<p>Objavljen je raspored kurseva za juni.</p>
-			<img src="slike/tecajevi2.jpg" alt="Tečajevi Srca">
-			<table border="1">
-				<tr>
-					<th>Kurs</th>
-					<th>Šifra</th>
-					<th>Početak</th>
-					<th>Sat</th>
-					<th>Trajanje</th>
-					<th>Učionica</th>
-				</tr>
-				<tr>
-					<td>Uporaba baza podataka (Access)</td>
-					<td>E504</td>
-					<td>Ponedjeljak, 15.09.2014.</td>
-					<td>09:00</td>
-					<td>4 x 4</td>
-					<td>Srce-A</td>
-				</tr>
-				<tr>
-					<td>Obrada teksta (Word)</td>
-					<td>E304</td>
-					<td>Ponedjeljak, 15.09.2014.</td>
-					<td>17:30</td>
-					<td>4 x 4</td>
-					<td>Srce-B</td>
-				</tr>
-				<tr>
-					<td>Wordionica ili kako oblikovati seminarski rad</td>
-					<td>R100</td>
-					<td>Četvrtak, 18.09.2014.</td>
-					<td>09:00</td>
-					<td>1 x 5</td>
-					<td>Srce-E1</td>
-				</tr>
-				<tr>
-					<td>Prezentacije (PowerPoint)</td>
-					<td>E604</td>
-					<td>Subota, 20.09.2014.</td>
-					<td>09:00</td>
-					<td>2 x 6</td>
-					<td>Srce-B</td>
-				</tr>
-				<tr>
-					<td>Proračunske tablice - napredna razina (Excel)</td>
-					<td>E414</td>
-					<td>Subota, 20.09.2014.</td>
-					<td>09:00</td>
-					<td>2 x 8</td>
-					<td>Srce-B</td>
-				</tr>
-				<tr>
-					<td>Baze podataka - napredna razina (Access)</td>
-					<td>E514</td>
-					<td>Ponedjeljak, 29.09.2014.</td>
-					<td>09:00</td>
-					<td>4 x 4</td>
-					<td>Srce-A</td>
-				</tr>
-				<tr>
-					<td>Exceliranje ili kako izraditi tablice, grafikone i formule</td>
-					<td>R200</td>
-					<td>Utorak, 30.09.2014.</td>
-					<td>09:00</td>
-					<td>1 x 5</td>
-					<td>Srce-E1</td>
-				</tr>
-			</table>
-        </article>
-        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
-    </body>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raspored kurseva | IPI Akademija Tuzla</title>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="ipi-brand">
+        <img src="slike/logo-ipi.png" alt="Logo IPI Akademije">
+    </a>
+
+    <nav aria-label="Glavna navigacija">
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="schedule-page">
+
+    <section class="schedule-hero">
+
+        <div class="schedule-decoration schedule-decoration-left">
+            <span>▦</span>
+            <span>◷</span>
+            <span>✦</span>
+        </div>
+
+        <div class="schedule-heading">
+            <span class="intro-label">✦ IPI AKADEMIJA · TERMINI I SATNICA</span>
+            <h1>Raspored kurseva</h1>
+            <p>Pregledajte ponuđene kurseve, termine održavanja i učionice.</p>
+
+            <span class="schedule-status">
+                <span class="status-dot"></span>
+                Prikazani termini iz dostavljenog rasporeda
+            </span>
+        </div>
+
+        <div class="schedule-decoration schedule-decoration-right">
+            <span>▤</span>
+            <span>◷</span>
+            <span>✦</span>
+        </div>
+
+    </section>
+
+    <section class="schedule-container">
+
+        <div class="schedule-toolbar">
+
+            <div class="schedule-search">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="courseSearch"
+                    placeholder="Pretraži kurseve..."
+                    aria-label="Pretraži kurseve">
+            </div>
+
+            <div class="schedule-actions">
+
+                <div class="schedule-filter">
+                    <span>▽</span>
+                    <select id="monthFilter" aria-label="Filtriraj po mjesecu">
+                        <option value="all">Svi mjeseci</option>
+                        <option value="septembar">Septembar</option>
+                    </select>
+                </div>
+
+                <button type="button" class="pdf-button" onclick="window.print()">
+                    <span>↓</span> Preuzmi raspored (PDF)
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="schedule-results" id="scheduleResults">
+            Prikazano je 7 kurseva.
+        </div>
+
+        <div class="schedule-table-wrapper">
+
+            <table class="schedule-table" id="scheduleTable">
+
+                <thead>
+                    <tr>
+                        <th>Kurs</th>
+                        <th>Šifra</th>
+                        <th>Početak</th>
+                        <th>Sat</th>
+                        <th>Trajanje</th>
+                        <th>Učionica</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr data-month="septembar">
+                        <td>
+                            <span class="course-table-icon">▤</span>
+                            Uporaba baza podataka (Access)
+                        </td>
+                        <td><span class="course-code">E504</span></td>
+                        <td>Ponedjeljak, 15.09.2014.</td>
+                        <td>◷ 09:00</td>
+                        <td>4 x 4</td>
+                        <td><span class="classroom-tag">Srce-A</span></td>
+                    </tr>
+
+                    <tr data-month="septembar">
+                        <td>
+                            <span class="course-table-icon">▤</span>
+                            Obrada teksta (Word)
+                        </td>
+                        <td><span class="course-code">E304</span></td>
+                        <td>Ponedjeljak, 15.09.2014.</td>
+                        <td>◷ 17:30</td>
+                        <td>4 x 4</td>
+                        <td><span class="classroom-tag">Srce-B</span></td>
+                    </tr>
+
+                    <tr data-month="septembar">
+                        <td>
+                            <span class="course-table-icon">▤</span>
+                            Wordionica ili kako oblikovati seminarski rad
+                        </td>
+                        <td><span class="course-code">R100</span></td>
+                        <td>Četvrtak, 18.09.2014.</td>
+                        <td>◷ 09:00</td>
+                        <td>1 x 5</td>
+                        <td><span class="classroom-tag">Srce-E1</span></td>
+                    </tr>
+
+                    <tr data-month="septembar">
+                        <td>
+                            <span class="course-table-icon">▤</span>
+                            Prezentacije (PowerPoint)
+                        </td>
+                        <td><span class="course-code">E604</span></td>
+                        <td>Subota, 20.09.2014.</td>
+                        <td>◷ 09:00</td>
+                        <td>2 x 6</td>
+                        <td><span class="classroom-tag">Srce-B</span></td>
+                    </tr>
+
+                    <tr data-month="septembar">
+                        <td>
+                            <span class="course-table-icon">▤</span>
+                            Proračunske tablice - napredna razina (Excel)
+                        </td>
+                        <td><span class="course-code">E414</span></td>
+                        <td>Subota, 20.09.2014.</td>
+                        <td>◷ 09:00</td>
+                        <td>2 x 8</td>
+                        <td><span class="classroom-tag">Srce-B</span></td>
+                    </tr>
+
+                    <tr data-month="septembar">
+                        <td>
+                            <span class="course-table-icon">▤</span>
+                            Baze podataka - napredna razina (Access)
+                        </td>
+                        <td><span class="course-code">E514</span></td>
+                        <td>Ponedjeljak, 29.09.2014.</td>
+                        <td>◷ 09:00</td>
+                        <td>4 x 4</td>
+                        <td><span class="classroom-tag">Srce-A</span></td>
+                    </tr>
+
+                    <tr data-month="septembar">
+                        <td>
+                            <span class="course-table-icon">▤</span>
+                            Exceliranje ili kako izraditi tablice, grafikone i formule
+                        </td>
+                        <td><span class="course-code">R200</span></td>
+                        <td>Utorak, 30.09.2014.</td>
+                        <td>◷ 09:00</td>
+                        <td>1 x 5</td>
+                        <td><span class="classroom-tag">Srce-E1</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="no-results" id="noResults" hidden>
+                <span>⌕</span>
+                <h3>Nema pronađenih kurseva</h3>
+                <p>Pokušajte promijeniti pojam pretrage ili odabrani mjesec.</p>
+            </div>
+
+        </div>
+
+        <div class="schedule-footer">
+            <span>Ukupno kurseva: <strong id="totalCourses">7</strong></span>
+            <span>IPI Akademija Tuzla</span>
+        </div>
+
+    </section>
+
+    <section class="schedule-note">
+        <span>ⓘ</span>
+        <p>
+            Za dodatne informacije o terminima i prijavi na kurseve
+            posjetite stranicu <a href="kontakt.html">Kontakt</a>.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>
+
+<script>
+    const searchInput = document.getElementById("courseSearch");
+    const monthFilter = document.getElementById("monthFilter");
+    const tableRows = document.querySelectorAll("#scheduleTable tbody tr");
+    const resultsText = document.getElementById("scheduleResults");
+    const noResults = document.getElementById("noResults");
+    const totalCourses = document.getElementById("totalCourses");
+
+    function filterCourses() {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const selectedMonth = monthFilter.value;
+
+        let visibleCount = 0;
+
+        tableRows.forEach(row => {
+            const rowText = row.textContent.toLowerCase();
+            const rowMonth = row.dataset.month;
+
+            const matchesSearch = rowText.includes(searchValue);
+            const matchesMonth =
+                selectedMonth === "all" || rowMonth === selectedMonth;
+
+            if (matchesSearch && matchesMonth) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        resultsText.textContent =
+            "Prikazano je " + visibleCount +
+            (visibleCount === 1 ? " kurs." : " kurseva.");
+
+        totalCourses.textContent = visibleCount;
+        noResults.hidden = visibleCount !== 0;
+        document.getElementById("scheduleTable").style.display =
+            visibleCount === 0 ? "none" : "table";
+    }
+
+    searchInput.addEventListener("input", filterCourses);
+    monthFilter.addEventListener("change", filterCourses);
+</script>
+
+</body>
 </html>

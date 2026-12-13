@@ -9,10 +9,6 @@
     <link rel="icon" href="favicon.ico">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         .bingo-page {
             max-width: 1200px;
             margin: 35px auto 60px;
@@ -382,28 +378,32 @@
 <body>
 
 <header>
-    <img src="slike/logo-ipi.png" alt="IPI Akademija" height="65">
-</header>
+    <a href="index.html" class="ipi-brand">
+        <img src="slike/logo-ipi.png" alt="Logo IPI Akademije">
+    </a>
 
-<nav>
-    <ul>
-        <li><a href="index.html">Početna</a></li>
-        <li><a href="raspored.html">Raspored</a></li>
-        <li><a href="popis.html">Popis</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-        <li class="dropdown">
-            <a href="StudentFunZone.html">Student Fun Zone</a>
-            <ul class="dropdown-content">
-                <li><a href="bingo.html">Bingo</a></li>
-                <li><a href="kviz.html">Kviz</a></li>
-                <li><a href="whiteboard.html">Whiteboard</a></li>
-                <li><a href="visual-board.html">Visual Board</a></li>
-                <li><a href="kanban.html">Kanban Board</a></li>
-                <li><a href="akvarijum.html">Akvarijum</a></li>
-            </ul>
-        </li>
-    </ul>
-</nav>
+    <nav aria-label="Glavna navigacija">
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
 
 <main class="bingo-page">
 
@@ -496,11 +496,10 @@
 </main>
 
 <footer>
-    <p>© Internacionalna poslovno-informaciona akademija Tuzla</p>
+    <p>&copy; Internacionalna poslovno-informaciona akademija Tuzla</p>
 </footer>
 
 <script>
-    // Podaci igre
     const grid = document.getElementById("bingoGrid");
     const historyList = document.getElementById("historyList");
 
@@ -517,7 +516,6 @@
     let winningLine = null;
     let gameFinished = false;
 
-    // Generisanje nasumičnih brojeva
     function shuffle(array) {
         return array.sort(() => Math.random() - 0.5);
     }
@@ -562,18 +560,15 @@
             }
         }
 
-        markedNumbers = new Set();
-        markedNumbers.add("FREE");
+        markedNumbers = new Set(["FREE"]);
     }
 
-    // Pronalaženje polja na kartici
     function getCell(number) {
         return document.querySelector(
             `.bingo-cell[data-number="${number}"]`
         );
     }
 
-    // Ručno označavanje polja
     function toggleMark(number) {
         if (gameFinished) return;
 
@@ -590,7 +585,6 @@
         checkBingo();
     }
 
-    // Izvlačenje nasumičnog broja
     function drawNumber() {
         if (gameFinished) return;
 
@@ -625,7 +619,6 @@
         checkBingo();
     }
 
-    // Prikaz izvučenog broja i pripadajućeg slova
     function showDrawnNumber(number) {
         const range = ranges.find(
             item => number >= item.min && number <= item.max
@@ -644,7 +637,6 @@
             range.letter + " – " + number;
     }
 
-    // Automatsko označavanje izvučenih brojeva
     function autoMark() {
         if (gameFinished) return;
 
@@ -661,7 +653,6 @@
         checkBingo();
     }
 
-    // Provjera horizontalnih, vertikalnih i dijagonalnih kombinacija
     function checkBingo() {
         const lines = [];
 
@@ -703,7 +694,6 @@
         }
     }
 
-    // Završetak igre
     function finishGame(line) {
         if (gameFinished) return;
 
@@ -726,7 +716,6 @@
         document.getElementById("drawButton").disabled = true;
     }
 
-    // Historija izvučenih brojeva
     function updateHistory() {
         historyList.innerHTML = "";
 
@@ -738,7 +727,6 @@
                 const ball = document.createElement("div");
                 ball.className = "history-ball";
                 ball.textContent = number;
-
                 historyList.appendChild(ball);
             });
         }
@@ -747,7 +735,6 @@
             drawnNumbers.length + " brojeva";
     }
 
-    // Ažuriranje statistike
     function updateStats() {
         document.getElementById("drawCount").textContent =
             drawnNumbers.length;
@@ -756,7 +743,6 @@
             75 - drawnNumbers.length;
     }
 
-    // Pokretanje nove igre
     function newGame() {
         drawnNumbers = [];
         markedNumbers = new Set(["FREE"]);
@@ -779,7 +765,6 @@
         updateStats();
     }
 
-    // Pokretanje igre prilikom otvaranja stranice
     newGame();
 </script>
 

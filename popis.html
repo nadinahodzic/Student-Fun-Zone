@@ -1,48 +1,230 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Kursevi IPI</title>
-		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
-        <link rel="icon" href="favicon.ico" />
-    </head>
-    <body>
-        <header>
-			<a href="index.html">
-				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
-			</a>
-			<nav>
-				<ul>
-					<li><a href="index.html">O kursevima</a></li>
-					<li><a href="popis.html">Popis kurseva</a></li>
-					<li><a href="raspored.html">Raspored kurseva</a></li>
-					<li><a href="StudentFunZone.html">Student Fun Zone</a></li>
-					<li><a href="kontakt.html">Kontakt</a></li>
-				</ul>
-			</nav>
-		</header>
-		<article>
-			<h2>Popis kurseva</h2>
-			<img src="slike/tecajevi3.jpg" alt="Kursevi IPI">
-			<h3>Kursevi o osnovama upotrebe računara i Interneta</h3>       
-			<ol>
-				<li>Osnove računala (Windows)</li>
-				<li>Osnove komunikacija (Internet Explorer, Microsoft Outlook) </li>
-				<li>Obrada teksta (Word) </li>
-				<li>Proračunske tablice (Excel) </li>
-				<li>Uporaba baza podataka (Access)</li>
-				<li>Prezentacije (PowerPoint)</li>
-				<li>IT sigurnost</li>
-				<li>Online suradnja</li>
-			</ol>
-			<h3>Tečajevi o <em>web</em>-tehnologijama, izradi <em>web</em>-stranica i <em>web</em>-sjedišta</h3>
-			<ol start="9">
-				<li>Uvod u HTML</li>
-				<li>Uvod u CSS</li>
-				<li>Osnove JavaScripta</li>
-				<li>Uvod u XML</li>
-			</ol>	
-        </article>
-         <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla </footer>
-    </body>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popis kurseva | IPI Akademija Tuzla</title>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="ipi-brand">
+        <img src="slike/logo-ipi.png" alt="Logo IPI Akademije">
+    </a>
+
+    <nav aria-label="Glavna navigacija">
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="course-catalog">
+
+    <section class="catalog-hero">
+        <span class="intro-label">✦ IPI AKADEMIJA · OBRAZOVNI PROGRAMI</span>
+
+        <h1>Popis kurseva</h1>
+
+        <p>
+            Otkrijte programe koji će vam pomoći da unaprijedite
+            svoja znanja i razvijete digitalne vještine.
+        </p>
+
+        <div class="catalog-statistics">
+            <div>
+                <strong>12</strong>
+                <span>Programa</span>
+            </div>
+
+            <div>
+                <strong>2</strong>
+                <span>Obrazovne oblasti</span>
+            </div>
+
+            <div>
+                <strong>∞</strong>
+                <span>Mogućnosti za učenje</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog-section">
+
+        <div class="catalog-section-heading">
+            <div>
+                <span class="catalog-category-label">KATEGORIJA 01</span>
+                <h2>Osnove računara i Interneta</h2>
+                <p>
+                    Steknite osnovna znanja za svakodnevni rad
+                    s računarima i digitalnim alatima.
+                </p>
+            </div>
+
+            <span class="catalog-count">08 kurseva</span>
+        </div>
+
+        <div class="catalog-grid">
+
+            <article class="catalog-card">
+                <span class="catalog-number">01</span>
+                <div class="catalog-icon">▣</div>
+                <h3>Osnove računara (Windows)</h3>
+                <p>Upoznavanje s osnovama korištenja računara i operativnog sistema Windows.</p>
+                <span class="catalog-tag">Osnovni nivo</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">02</span>
+                <div class="catalog-icon">◎</div>
+                <h3>Osnove komunikacija</h3>
+                <p>Osnove korištenja Interneta, Internet Explorera i Microsoft Outlooka.</p>
+                <span class="catalog-tag">Osnovni nivo</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">03</span>
+                <div class="catalog-icon">▤</div>
+                <h3>Obrada teksta (Word)</h3>
+                <p>Upoznavanje s alatima za pisanje i oblikovanje tekstualnih dokumenata.</p>
+                <span class="catalog-tag">Osnovni nivo</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">04</span>
+                <div class="catalog-icon">▦</div>
+                <h3>Proračunske tablice (Excel)</h3>
+                <p>Rad s tabelama, podacima i osnovnim funkcijama programa Excel.</p>
+                <span class="catalog-tag">Osnovni nivo</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">05</span>
+                <div class="catalog-icon">▧</div>
+                <h3>Uporaba baza podataka (Access)</h3>
+                <p>Upoznavanje s bazama podataka i njihovom praktičnom upotrebom.</p>
+                <span class="catalog-tag">Osnovni nivo</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">06</span>
+                <div class="catalog-icon">▱</div>
+                <h3>Prezentacije (PowerPoint)</h3>
+                <p>Izrada i oblikovanje prezentacija uz korištenje programa PowerPoint.</p>
+                <span class="catalog-tag">Osnovni nivo</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">07</span>
+                <div class="catalog-icon">◇</div>
+                <h3>IT sigurnost</h3>
+                <p>Upoznavanje s osnovama informatičke sigurnosti i zaštite podataka.</p>
+                <span class="catalog-tag">Osnovni nivo</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">08</span>
+                <div class="catalog-icon">⌘</div>
+                <h3>Online saradnja</h3>
+                <p>Upoznavanje s mogućnostima saradnje i komunikacije putem Interneta.</p>
+                <span class="catalog-tag">Osnovni nivo</span>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="catalog-section web-section">
+
+        <div class="catalog-section-heading">
+            <div>
+                <span class="catalog-category-label">KATEGORIJA 02</span>
+                <h2>Web tehnologije i izrada stranica</h2>
+                <p>
+                    Upoznajte tehnologije koje se koriste za izradu
+                    modernih web-stranica i web-sjedišta.
+                </p>
+            </div>
+
+            <span class="catalog-count">04 kursa</span>
+        </div>
+
+        <div class="catalog-grid">
+
+            <article class="catalog-card">
+                <span class="catalog-number">09</span>
+                <div class="catalog-icon">〈 〉</div>
+                <h3>Uvod u HTML</h3>
+                <p>Upoznavanje s osnovama HTML-a i strukturom web-stranica.</p>
+                <span class="catalog-tag">Web tehnologije</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">10</span>
+                <div class="catalog-icon">✳</div>
+                <h3>Uvod u CSS</h3>
+                <p>Oblikovanje web-stranica, boje, raspored elemenata i stilovi.</p>
+                <span class="catalog-tag">Web tehnologije</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">11</span>
+                <div class="catalog-icon">JS</div>
+                <h3>Osnove JavaScripta</h3>
+                <p>Upoznavanje s programiranjem i dodavanjem interaktivnosti web-stranicama.</p>
+                <span class="catalog-tag">Web tehnologije</span>
+            </article>
+
+            <article class="catalog-card">
+                <span class="catalog-number">12</span>
+                <div class="catalog-icon">〈 / 〉</div>
+                <h3>Uvod u XML</h3>
+                <p>Osnove strukturiranja, organizacije i razmjene podataka pomoću XML-a.</p>
+                <span class="catalog-tag">Web tehnologije</span>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="catalog-cta">
+        <div>
+            <span>NAPRAVITE SVOJ SLJEDEĆI KORAK</span>
+            <h2>Pronađite kurs za sebe.</h2>
+            <p>
+                Pogledajte raspored kurseva i informišite se
+                o terminima održavanja.
+            </p>
+        </div>
+
+        <a href="raspored.html">Pogledaj raspored <span>→</span></a>
+    </section>
+
+</main>
+
+<footer>
+    &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>
+
+</body>
 </html>

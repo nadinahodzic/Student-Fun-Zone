@@ -4,15 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kviz | Student Fun Zone</title>
+    <title>Informatički kviz | Student Fun Zone</title>
     <link rel="stylesheet" href="css/izgled.css">
     <link rel="icon" href="favicon.ico">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         .quiz-page {
             max-width: 1000px;
             margin: 40px auto 60px;
@@ -24,7 +20,7 @@
             margin-bottom: 30px;
         }
 
-        .quiz-hero span {
+        .quiz-hero > span {
             color: #b90e18;
             font-size: 13px;
             font-weight: bold;
@@ -228,15 +224,6 @@
             transform: none;
         }
 
-        .quiz-btn.secondary {
-            background: #eee;
-            color: #444;
-        }
-
-        .quiz-btn.secondary:hover {
-            background: #ddd;
-        }
-
         .result-screen {
             display: none;
             text-align: center;
@@ -373,45 +360,49 @@
 <body>
 
 <header>
-    <img src="slike/logo-ipi.png" alt="IPI Akademija" height="65">
-</header>
+    <a href="index.html" class="ipi-brand">
+        <img src="slike/logo-ipi.png" alt="Logo IPI Akademije">
+    </a>
 
-<nav>
-    <ul>
-        <li><a href="index.html">Početna</a></li>
-        <li><a href="raspored.html">Raspored</a></li>
-        <li><a href="popis.html">Popis</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-        <li class="dropdown">
-            <a href="StudentFunZone.html">Student Fun Zone</a>
-            <ul class="dropdown-content">
-                <li><a href="bingo.html">Bingo</a></li>
-                <li><a href="kviz.html">Kviz</a></li>
-                <li><a href="whiteboard.html">Whiteboard</a></li>
-                <li><a href="visual-board.html">Visual Board</a></li>
-                <li><a href="kanban.html">Kanban Board</a></li>
-                <li><a href="akvarijum.html">Akvarijum</a></li>
-            </ul>
-        </li>
-    </ul>
-</nav>
+    <nav aria-label="Glavna navigacija">
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
 
 <main class="quiz-page">
 
     <section class="quiz-hero">
         <span>STUDENT FUN ZONE</span>
-        <h1>Koliko <strong>znaš?</strong></h1>
-        <p>Testiraj svoje znanje kroz zanimljiva pitanja iz općeg znanja.</p>
+        <h1>Koliko poznaješ <strong>informatiku?</strong></h1>
+        <p>Provjeri svoje osnovno znanje iz svijeta računara i tehnologije.</p>
     </section>
 
     <section class="quiz-container">
 
         <div class="start-screen" id="startScreen">
-            <div class="start-icon">🧠</div>
-            <h2>Dobro došla u kviz!</h2>
+            <div class="start-icon">💻</div>
+            <h2>Dobro došla u informatički kviz!</h2>
             <p>
-                Pred tobom je 10 zanimljivih pitanja iz različitih oblasti.
-                Odaberi tačan odgovor prije nego što vrijeme istekne.
+                Pred tobom je 10 pitanja iz osnovnog informatičkog znanja.
+                Pokaži koliko poznaješ računare, internet i digitalni svijet!
             </p>
 
             <div class="quiz-features">
@@ -482,71 +473,120 @@
 </main>
 
 <footer>
-    <p>© Internacionalna poslovno-informaciona akademija Tuzla</p>
+    <p>&copy; Internacionalna poslovno-informaciona akademija Tuzla</p>
 </footer>
 
 <script>
-    // Pitanja i odgovori
     const questions = [
         {
-            question: "Koji je glavni grad Australije?",
-            answers: ["Sydney", "Melbourne", "Canberra", "Perth"],
-            correct: 2,
-            explanation: "Canberra je glavni grad Australije."
-        },
-        {
-            question: "Koja planeta je poznata kao Crvena planeta?",
-            answers: ["Venera", "Mars", "Jupiter", "Saturn"],
+            question: "Koja je osnovna funkcija procesora (CPU) u računaru?",
+            answers: [
+                "Prikazivanje slike na monitoru",
+                "Obrada podataka i izvršavanje instrukcija",
+                "Trajno čuvanje datoteka",
+                "Povezivanje računara na internet"
+            ],
             correct: 1,
-            explanation: "Mars je poznat kao Crvena planeta zbog željeznog oksida na površini."
+            explanation: "Procesor (CPU) obrađuje podatke i izvršava instrukcije programa. Često se naziva mozgom računara."
         },
         {
-            question: "Koliko kontinenata postoji na Zemlji?",
-            answers: ["5", "6", "7", "8"],
+            question: "Koji od navedenih uređaja služi za unos teksta u računar?",
+            answers: [
+                "Monitor",
+                "Zvučnik",
+                "Tastatura",
+                "Projektor"
+            ],
             correct: 2,
-            explanation: "U najčešće korištenom modelu postoji sedam kontinenata."
+            explanation: "Tastatura je ulazni uređaj koji omogućava unos slova, brojeva i drugih znakova."
         },
         {
-            question: "Ko je napisao roman Na Drini ćuprija?",
-            answers: ["Meša Selimović", "Ivo Andrić", "Mak Dizdar", "Branko Ćopić"],
-            correct: 1,
-            explanation: "Roman Na Drini ćuprija napisao je Ivo Andrić."
-        },
-        {
-            question: "Koji je hemijski simbol za zlato?",
-            answers: ["Ag", "Fe", "Au", "Cu"],
-            correct: 2,
-            explanation: "Hemijski simbol za zlato je Au, od latinskog naziva aurum."
-        },
-        {
-            question: "Koliko iznosi kvadratni korijen broja 144?",
-            answers: ["10", "11", "12", "14"],
-            correct: 2,
-            explanation: "12 × 12 = 144."
-        },
-        {
-            question: "Koji okean je najveći na svijetu?",
-            answers: ["Atlantski", "Indijski", "Arktički", "Tihi"],
-            correct: 3,
-            explanation: "Tihi okean je najveći okean na Zemlji."
-        },
-        {
-            question: "Koji je programski jezik najčešće povezan s web interaktivnošću u pregledniku?",
-            answers: ["JavaScript", "C", "SQL", "Python"],
+            question: "Šta je RAM memorija?",
+            answers: [
+                "Privremena memorija računara",
+                "Uređaj za štampanje",
+                "Program za zaštitu računara",
+                "Vrsta računarskog monitora"
+            ],
             correct: 0,
-            explanation: "JavaScript se koristi za dodavanje interaktivnosti web stranicama."
+            explanation: "RAM je radna memorija koja privremeno čuva podatke i programe koje računar trenutno koristi."
         },
         {
-            question: "Koliko stranica ima pravilni šestougao?",
-            answers: ["5", "6", "7", "8"],
+            question: "Koji od navedenih programa koristimo za pregledavanje interneta?",
+            answers: [
+                "Microsoft Excel",
+                "Google Chrome",
+                "Adobe Photoshop",
+                "Microsoft Word"
+            ],
             correct: 1,
-            explanation: "Šestougao ima šest stranica."
+            explanation: "Google Chrome je web preglednik koji omogućava otvaranje i pregledavanje internetskih stranica."
         },
         {
-            question: "Koji organ pumpa krv kroz ljudsko tijelo?",
-            answers: ["Pluća", "Jetra", "Srce", "Bubrezi"],
+            question: "Šta označava skraćenica WWW?",
+            answers: [
+                "World Wide Web",
+                "World Web Window",
+                "Wide World Website",
+                "Web World Work"
+            ],
+            correct: 0,
+            explanation: "WWW znači World Wide Web i predstavlja sistem međusobno povezanih web stranica dostupnih putem interneta."
+        },
+        {
+            question: "Koja je osnovna namjena operativnog sistema?",
+            answers: [
+                "Samo uređivanje fotografija",
+                "Upravljanje radom računara i njegovim resursima",
+                "Isključivo pregledavanje interneta",
+                "Samo slušanje muzike"
+            ],
+            correct: 1,
+            explanation: "Operativni sistem upravlja hardverom i softverom računara. Primjeri su Windows, Linux i macOS."
+        },
+        {
+            question: "Koja od navedenih ekstenzija najčešće označava PDF dokument?",
+            answers: [
+                ".jpg",
+                ".mp3",
+                ".pdf",
+                ".exe"
+            ],
             correct: 2,
-            explanation: "Srce pumpa krv kroz krvne sudove."
+            explanation: "Ekstenzija .pdf označava dokument u Portable Document Format formatu."
+        },
+        {
+            question: "Šta je phishing?",
+            answers: [
+                "Program za obradu teksta",
+                "Pokušaj prevare radi krađe ličnih ili povjerljivih podataka",
+                "Vrsta računarske memorije",
+                "Način ubrzavanja interneta"
+            ],
+            correct: 1,
+            explanation: "Phishing je oblik internet prevare u kojem napadači pokušavaju doći do lozinki, podataka o karticama i drugih osjetljivih informacija."
+        },
+        {
+            question: "Koji od navedenih uređaja je izlazni uređaj?",
+            answers: [
+                "Miš",
+                "Skener",
+                "Tastatura",
+                "Monitor"
+            ],
+            correct: 3,
+            explanation: "Monitor je izlazni uređaj jer prikazuje informacije i rezultate obrade podataka."
+        },
+        {
+            question: "Koja je glavna svrha antivirusnog programa?",
+            answers: [
+                "Zaštita računara od zlonamjernog softvera",
+                "Povećavanje veličine ekrana",
+                "Izrada prezentacija",
+                "Povećavanje prostora na tastaturi"
+            ],
+            correct: 0,
+            explanation: "Antivirusni program pomaže u otkrivanju, blokiranju i uklanjanju virusa i drugih oblika zlonamjernog softvera."
         }
     ];
 
@@ -558,8 +598,9 @@
     let timerInterval = null;
     let answered = false;
 
-    // Pokretanje kviza
     function startQuiz() {
+        clearInterval(timerInterval);
+
         currentQuestion = 0;
         score = 0;
         correctAnswers = 0;
@@ -572,7 +613,6 @@
         showQuestion();
     }
 
-    // Prikaz trenutnog pitanja
     function showQuestion() {
         clearInterval(timerInterval);
 
@@ -596,8 +636,9 @@
         document.getElementById("progressFill").style.width =
             `${(currentQuestion / questions.length) * 100}%`;
 
-        document.getElementById("feedback").className = "feedback";
-        document.getElementById("feedback").textContent = "";
+        const feedback = document.getElementById("feedback");
+        feedback.className = "feedback";
+        feedback.textContent = "";
 
         const answersContainer = document.getElementById("answers");
         answersContainer.innerHTML = "";
@@ -610,19 +651,22 @@
                 `<span class="answer-letter">${String.fromCharCode(65 + index)}</span>`;
 
             button.appendChild(document.createTextNode(answer));
-
             button.addEventListener("click", () => selectAnswer(index));
 
             answersContainer.appendChild(button);
         });
 
-        document.getElementById("nextButton").disabled = true;
+        const nextButton = document.getElementById("nextButton");
+        nextButton.disabled = true;
+        nextButton.textContent =
+            currentQuestion === questions.length - 1
+                ? "Prikaži rezultat"
+                : "Sljedeće pitanje →";
 
         updateTimer();
         timerInterval = setInterval(countdown, 1000);
     }
 
-    // Odbrojavanje vremena
     function countdown() {
         timeLeft--;
         updateTimer();
@@ -640,11 +684,9 @@
         const timer = document.getElementById("timer");
 
         timer.textContent = `⏱ ${timeLeft} s`;
-
         timer.classList.toggle("warning", timeLeft <= 5);
     }
 
-    // Odabir odgovora
     function selectAnswer(selectedIndex) {
         if (answered) return;
 
@@ -670,8 +712,7 @@
             correctAnswers++;
 
             feedback.className = "feedback show correct-feedback";
-            feedback.innerHTML =
-                "✓ Tačan odgovor! " + question.explanation;
+            feedback.textContent = "✓ Tačan odgovor! " + question.explanation;
         } else {
             wrongAnswers++;
 
@@ -681,22 +722,15 @@
                 ? "Vrijeme je isteklo! "
                 : "Netačan odgovor. ";
 
-            feedback.textContent =
-                message + question.explanation;
+            feedback.textContent = message + question.explanation;
         }
 
         document.getElementById("scoreLabel").textContent =
             `Osvojeni bodovi: ${score}`;
 
         document.getElementById("nextButton").disabled = false;
-
-        document.getElementById("nextButton").textContent =
-            currentQuestion === questions.length - 1
-                ? "Prikaži rezultat"
-                : "Sljedeće pitanje →";
     }
 
-    // Prelazak na sljedeće pitanje
     function nextQuestion() {
         if (!answered) return;
 
@@ -709,7 +743,6 @@
         }
     }
 
-    // Prikaz konačnog rezultata
     function showResult() {
         clearInterval(timerInterval);
 
@@ -729,23 +762,23 @@
         if (percentage === 100) {
             title = "Savršeno! 🏆";
             icon = "🏆";
-            description = "Nevjerovatno! Tačno si odgovorila na sva pitanja.";
+            description = "Nevjerovatno! Odlično poznaješ osnove informatike.";
         } else if (percentage >= 80) {
             title = "Odličan rezultat!";
             icon = "🥇";
-            description = "Odlično poznaješ različite oblasti. Samo tako nastavi!";
+            description = "Imaš odlično osnovno informatičko znanje. Samo tako nastavi!";
         } else if (percentage >= 60) {
             title = "Vrlo dobro!";
             icon = "🥈";
-            description = "Imaš dobro znanje, ali postoji još prostora za napredak.";
+            description = "Dobro poznaješ svijet informatike, ali ima još prostora za napredak.";
         } else if (percentage >= 40) {
             title = "Dobar pokušaj!";
             icon = "📚";
-            description = "Uz malo vježbe možeš ostvariti još bolji rezultat.";
+            description = "Uz malo vježbe možeš još bolje savladati osnove informatike.";
         } else {
             title = "Vrijeme je za novi pokušaj!";
-            icon = "💪";
-            description = "Ne odustaj! Pokušaj ponovo i popravi svoj rezultat.";
+            icon = "💻";
+            description = "Ne odustaj! Nauči nešto novo i pokušaj ponovo.";
         }
 
         document.getElementById("resultIcon").textContent = icon;
