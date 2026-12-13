@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whiteboard | IPI Akademija</title>
+
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico">
+
+    <style>
+        .whiteboard-page {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 35px;
+            background: #f8f9fb;
+        }
+
+        .whiteboard-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .whiteboard-heading h1 {
+            color: #303030;
+            font-size: 32px;
+        }
+
+        .whiteboard-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+        }
+
+        .whiteboard-toolbar label {
+            width: auto;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .whiteboard-toolbar input[type="color"] {
+            width: 42px;
+            height: 38px;
+            padding: 2px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .whiteboard-toolbar input[type="range"] {
+            width: 110px;
+        }
+
+        .whiteboard-toolbar button {
+            padding: 10px 16px;
+            font-size: 12px;
+        }
+
+        .whiteboard-toolbar button.active {
+            background: #790910;
+            outline: 2px solid #f0c5c8;
+        }
+
+        .whiteboard-container {
+            width: 100%;
+            height: 520px;
+            background: white;
+            border: 2px solid #e4e4e4;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        #whiteboard {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .whiteboard-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .whiteboard-info {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .email-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .email-modal.open {
+            display: flex;
+        }
+
+        .email-box {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        }
+
+        .email-box h2 {
+            color: #b90e18;
+            margin-top: 0;
+        }
+
+        .email-box label {
+            width: 100%;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .email-box input {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .email-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .email-buttons button {
+            flex: 1;
+        }
+
+        .email-buttons .cancel-button {
+            background: #777;
+        }
+
+        @media (max-width: 768px) {
+            .whiteboard-page {
+                width: 100%;
+                padding: 20px 12px;
+            }
+
+            .whiteboard-container {
+                height: 400px;
+            }
+
+            .whiteboard-toolbar {
+                gap: 10px;
+            }
+
+            .whiteboard-heading h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">
+        <img src="slike/logo-ipi.png" alt="IPI Akademija">
+    </a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="whiteboard-page">
+
+    <section class="whiteboard-heading">
+        <span class="fun-label">STUDENT FUN ZONE · KREATIVNI ALAT</span>
+        <h1>Interaktivni Whiteboard</h1>
+        <p>Pišite, crtajte i zabilježite svoje ideje na jednom mjestu.</p>
+    </section>
+
+    <section class="whiteboard-toolbar">
+
+        <label for="penColor">Boja:</label>
+        <input type="color" id="penColor" value="#222222">
+
+        <label for="penSize">Debljina:</label>
+        <input type="range" id="penSize" min="1" max="30" value="4">
+        <span id="sizeValue">4 px</span>
+
+        <button type="button" id="penButton" class="active">Olovka</button>
+        <button type="button" id="eraserButton">Gumica</button>
+        <button type="button" id="undoButton">Poništi</button>
+        <button type="button" id="clearButton">Obriši ploču</button>
+
+    </section>
+
+    <div class="whiteboard-container">
+        <canvas id="whiteboard"></canvas>
+    </div>
+
+    <p class="whiteboard-info">
+        Koristite miš ili prst za crtanje na bijeloj ploči.
+    </p>
+
+    <section class="whiteboard-actions">
+        <button type="button" id="pngButton">Snimi kao PNG</button>
+        <button type="button" id="pdfButton">Snimi kao PDF</button>
+        <button type="button" id="emailButton">Pošalji mailom</button>
+    </section>
+
+</main>
+
+<footer>
+    &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>
+
+<div class="email-modal" id="emailModal">
+    <div class="email-box">
+        <h2>Pošalji Whiteboard mailom</h2>
+
+        <form id="emailForm">
+            <label for="emailAddress">E-mail adresa:</label>
+
+            <input
+                type="email"
+                id="emailAddress"
+                placeholder="Unesite e-mail adresu"
+                required
+            >
+
+            <div class="email-buttons">
+                <button type="submit">Pošalji</button>
+
+                <button type="button" class="cancel-button" id="cancelEmail">
+                    Poništi
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+    const canvas = document.getElementById("whiteboard");
+    const ctx = canvas.getContext("2d");
+
+    const penColor = document.getElementById("penColor");
+    const penSize = document.getElementById("penSize");
+    const sizeValue = document.getElementById("sizeValue");
+
+    const penButton = document.getElementById("penButton");
+    const eraserButton = document.getElementById("eraserButton");
+    const undoButton = document.getElementById("undoButton");
+    const clearButton = document.getElementById("clearButton");
+
+    const pngButton = document.getElementById("pngButton");
+    const pdfButton = document.getElementById("pdfButton");
+    const emailButton = document.getElementById("emailButton");
+
+    const emailModal = document.getElementById("emailModal");
+    const emailForm = document.getElementById("emailForm");
+    const emailAddress = document.getElementById("emailAddress");
+    const cancelEmail = document.getElementById("cancelEmail");
+
+    let drawing = false;
+    let erasing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    let history = [];
+    let historyIndex = -1;
+
+    function setupCanvas() {
+        const oldImage = canvas.width && canvas.height
+            ? canvas.toDataURL("image/png")
+            : null;
+
+        const rect = canvas.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+
+        canvas.width = Math.round(rect.width * ratio);
+        canvas.height = Math.round(rect.height * ratio);
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        if (oldImage) {
+            const image = new Image();
+
+            image.onload = function() {
+                ctx.drawImage(image, 0, 0, rect.width, rect.height);
+                saveHistory();
+            };
+
+            image.src = oldImage;
+        }
+    }
+
+    function saveHistory() {
+        if (historyIndex < history.length - 1) {
+            history = history.slice(0, historyIndex + 1);
+        }
+
+        history.push(canvas.toDataURL("image/png"));
+        historyIndex = history.length - 1;
+    }
+
+    function restoreHistory() {
+        if (historyIndex < 0) return;
+
+        const image = new Image();
+
+        image.onload = function() {
+            const rect = canvas.getBoundingClientRect();
+
+            ctx.clearRect(0, 0, rect.width, rect.height);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            ctx.drawImage(image, 0, 0, rect.width, rect.height);
+        };
+
+        image.src = history[historyIndex];
+    }
+
+    function getPosition(event) {
+        const rect = canvas.getBoundingClientRect();
+
+        return {
+            x: event.clientX - rect.left,
+            y: event.clientY - rect.top
+        };
+    }
+
+    function startDrawing(event) {
+        event.preventDefault();
+
+        drawing = true;
+
+        const position = getPosition(event);
+
+        lastX = position.x;
+        lastY = position.y;
+
+        canvas.setPointerCapture(event.pointerId);
+
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, Number(penSize.value) / 2, 0, Math.PI * 2);
+
+        ctx.fillStyle = erasing ? "#ffffff" : penColor.value;
+        ctx.fill();
+    }
+
+    function draw(event) {
+        if (!drawing) return;
+
+        event.preventDefault();
+
+        const position = getPosition(event);
+
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(position.x, position.y);
+
+        ctx.lineWidth = Number(penSize.value);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = erasing ? "#ffffff" : penColor.value;
+
+        ctx.stroke();
+
+        lastX = position.x;
+        lastY = position.y;
+    }
+
+    function stopDrawing() {
+        if (!drawing) return;
+
+        drawing = false;
+        saveHistory();
+    }
+
+    canvas.addEventListener("pointerdown", startDrawing);
+    canvas.addEventListener("pointermove", draw);
+    canvas.addEventListener("pointerup", stopDrawing);
+    canvas.addEventListener("pointercancel", stopDrawing);
+    canvas.addEventListener("lostpointercapture", stopDrawing);
+
+    penButton.addEventListener("click", function() {
+        erasing = false;
+
+        penButton.classList.add("active");
+        eraserButton.classList.remove("active");
+    });
+
+    eraserButton.addEventListener("click", function() {
+        erasing = true;
+
+        eraserButton.classList.add("active");
+        penButton.classList.remove("active");
+    });
+
+    penSize.addEventListener("input", function() {
+        sizeValue.textContent = penSize.value + " px";
+    });
+
+    undoButton.addEventListener("click", function() {
+        if (historyIndex > 0) {
+            historyIndex--;
+            restoreHistory();
+        } else if (historyIndex === 0) {
+            historyIndex = -1;
+
+            const rect = canvas.getBoundingClientRect();
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, rect.width, rect.height);
+        }
+    });
+
+    clearButton.addEventListener("click", function() {
+        if (confirm("Želite li obrisati cijelu ploču?")) {
+            const rect = canvas.getBoundingClientRect();
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            saveHistory();
+        }
+    });
+
+    /* PRIPREMA SLIKE ZA IZVOZ */
+
+    function getCanvasImage() {
+        const output = document.createElement("canvas");
+
+        output.width = canvas.width;
+        output.height = canvas.height;
+
+        const outputContext = output.getContext("2d");
+
+        outputContext.fillStyle = "#ffffff";
+        outputContext.fillRect(0, 0, output.width, output.height);
+
+        outputContext.drawImage(canvas, 0, 0);
+
+        return output;
+    }
+
+    /* IZVOZ U PNG */
+
+    pngButton.addEventListener("click", function() {
+        const image = getCanvasImage();
+
+        image.toBlob(function(blob) {
+            if (!blob) {
+                alert("PNG datoteku nije moguće kreirati.");
+                return;
+            }
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "IPI-Whiteboard.png";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(url);
+        }, "image/png");
+    });
+
+    /* IZVOZ U PDF */
+
+    pdfButton.addEventListener("click", function() {
+        if (!window.jspdf) {
+            alert("PDF biblioteka nije dostupna. Provjerite internet vezu.");
+            return;
+        }
+
+        const image = getCanvasImage();
+        const imageData = image.toDataURL("image/png");
+
+        const pdf = new window.jspdf.jsPDF({
+            orientation: "landscape",
+            unit: "mm",
+            format: "a4"
+        });
+
+        const pageWidth = 297;
+        const pageHeight = 210;
+        const margin = 10;
+
+        const availableWidth = pageWidth - margin * 2;
+        const availableHeight = pageHeight - margin * 2;
+
+        const imageRatio = image.width / image.height;
+
+        let width = availableWidth;
+        let height = width / imageRatio;
+
+        if (height > availableHeight) {
+            height = availableHeight;
+            width = height * imageRatio;
+        }
+
+        const x = (pageWidth - width) / 2;
+        const y = (pageHeight - height) / 2;
+
+        pdf.addImage(
+            imageData,
+            "PNG",
+            x,
+            y,
+            width,
+            height
+        );
+
+        pdf.save("IPI-Whiteboard.pdf");
+    });
+
+    /* EMAIL PROZOR */
+
+    emailButton.addEventListener("click", function() {
+        emailModal.classList.add("open");
+        emailAddress.focus();
+    });
+
+    cancelEmail.addEventListener("click", function() {
+        emailModal.classList.remove("open");
+        emailForm.reset();
+    });
+
+    emailForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const address = emailAddress.value.trim();
+
+        if (!address) return;
+
+        const subject = encodeURIComponent("Whiteboard - IPI Akademija");
+
+        const body = encodeURIComponent(
+            "Poštovani,\n\nU prilogu možete poslati svoj Whiteboard dokument.\n\nSrdačan pozdrav."
+        );
+
+        window.location.href =
+            "mailto:" + address + "?subject=" + subject + "&body=" + body;
+
+        emailModal.classList.remove("open");
+        emailForm.reset();
+    });
+
+    /* PRILAGOĐAVANJE VELIČINE PLOČE */
+
+    let resizeTimer;
+
+    window.addEventListener("resize", function() {
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(function() {
+            const oldImage = canvas.toDataURL("image/png");
+            const rect = canvas.getBoundingClientRect();
+            const ratio = window.devicePixelRatio || 1;
+
+            canvas.width = Math.round(rect.width * ratio);
+            canvas.height = Math.round(rect.height * ratio);
+
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            const image = new Image();
+
+            image.onload = function() {
+                ctx.drawImage(image, 0, 0, rect.width, rect.height);
+                saveHistory();
+            };
+
+            image.src = oldImage;
+        }, 150);
+    });
+
+    setupCanvas();
+    saveHistory();
+
+</script>
+
+</body>
+</html>
