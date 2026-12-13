@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kviz | Student Fun Zone</title>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .quiz-page {
+            max-width: 1000px;
+            margin: 40px auto 60px;
+            padding: 20px;
+        }
+
+        .quiz-hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-hero span {
+            color: #b90e18;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .quiz-hero h1 {
+            color: #292929;
+            font-size: clamp(32px, 5vw, 46px);
+            margin: 10px 0;
+        }
+
+        .quiz-hero h1 strong {
+            color: #b90e18;
+        }
+
+        .quiz-hero p {
+            color: #777;
+        }
+
+        .quiz-container {
+            max-width: 760px;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            border: 1px solid #eee;
+            box-shadow: 0 6px 25px rgba(0,0,0,.06);
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .quiz-badge {
+            background: #f8e9e9;
+            color: #b90e18;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .timer {
+            background: #fff3e8;
+            color: #a75a16;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .timer.warning {
+            background: #b90e18;
+            color: white;
+            animation: pulse .7s infinite alternate;
+        }
+
+        @keyframes pulse {
+            to { transform: scale(1.06); }
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 27px;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: #b90e18;
+            border-radius: 20px;
+            transition: width .4s;
+        }
+
+        .question-number {
+            color: #b90e18;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 23px;
+            color: #292929;
+            line-height: 1.4;
+            margin: 0 0 23px;
+        }
+
+        .answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .answer {
+            min-height: 65px;
+            padding: 14px;
+            border: 2px solid #eee;
+            background: #fafafa;
+            border-radius: 11px;
+            text-align: left;
+            font-size: 15px;
+            color: #444;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .answer:hover:not(:disabled) {
+            border-color: #b90e18;
+            background: #fff6f6;
+            transform: translateY(-2px);
+        }
+
+        .answer.correct {
+            background: #e8f5ed;
+            border-color: #29965b;
+            color: #247447;
+        }
+
+        .answer.wrong {
+            background: #fbeaea;
+            border-color: #b90e18;
+            color: #a00b14;
+        }
+
+        .answer:disabled {
+            cursor: default;
+        }
+
+        .answer-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: #eee;
+            margin-right: 9px;
+            font-weight: bold;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct-feedback {
+            background: #e8f5ed;
+            color: #247447;
+        }
+
+        .feedback.wrong-feedback {
+            background: #fbeaea;
+            color: #a00b14;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .quiz-btn {
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            background: #b90e18;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .quiz-btn:hover {
+            background: #900a12;
+            transform: translateY(-2px);
+        }
+
+        .quiz-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quiz-btn.secondary {
+            background: #eee;
+            color: #444;
+        }
+
+        .quiz-btn.secondary:hover {
+            background: #ddd;
+        }
+
+        .result-screen {
+            display: none;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .result-screen.show {
+            display: block;
+            animation: appear .5s ease;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-icon {
+            font-size: 65px;
+            margin-bottom: 12px;
+        }
+
+        .result-screen h2 {
+            color: #b90e18;
+            font-size: 30px;
+        }
+
+        .result-score {
+            font-size: 55px;
+            font-weight: bold;
+            color: #292929;
+            margin: 20px 0 5px;
+        }
+
+        .result-description {
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .result-detail {
+            background: #faf5f5;
+            border-radius: 10px;
+            padding: 15px 5px;
+        }
+
+        .result-detail strong {
+            display: block;
+            color: #b90e18;
+            font-size: 23px;
+        }
+
+        .result-detail span {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .start-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .start-screen h2 {
+            color: #333;
+            font-size: 27px;
+        }
+
+        .start-screen p {
+            color: #777;
+            line-height: 1.7;
+            max-width: 480px;
+            margin: 10px auto 23px;
+        }
+
+        .quiz-features {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .quiz-features span {
+            background: #f7eeee;
+            color: #a40d16;
+            border-radius: 20px;
+            padding: 9px 13px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .quiz-page {
+                padding: 10px;
+            }
+
+            .quiz-container {
+                padding: 18px;
+            }
+
+            .answers {
+                grid-template-columns: 1fr;
+            }
+
+            .question-text {
+                font-size: 20px;
+            }
+
+            .quiz-actions {
+                flex-direction: column;
+            }
+
+            .quiz-actions button {
+                width: 100%;
+            }
+
+            .result-details {
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="slike/logo-ipi.png" alt="IPI Akademija" height="65">
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="raspored.html">Raspored</a></li>
+        <li><a href="popis.html">Popis</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li class="dropdown">
+            <a href="StudentFunZone.html">Student Fun Zone</a>
+            <ul class="dropdown-content">
+                <li><a href="bingo.html">Bingo</a></li>
+                <li><a href="kviz.html">Kviz</a></li>
+                <li><a href="whiteboard.html">Whiteboard</a></li>
+                <li><a href="visual-board.html">Visual Board</a></li>
+                <li><a href="kanban.html">Kanban Board</a></li>
+                <li><a href="akvarijum.html">Akvarijum</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<main class="quiz-page">
+
+    <section class="quiz-hero">
+        <span>STUDENT FUN ZONE</span>
+        <h1>Koliko <strong>znaš?</strong></h1>
+        <p>Testiraj svoje znanje kroz zanimljiva pitanja iz općeg znanja.</p>
+    </section>
+
+    <section class="quiz-container">
+
+        <div class="start-screen" id="startScreen">
+            <div class="start-icon">🧠</div>
+            <h2>Dobro došla u kviz!</h2>
+            <p>
+                Pred tobom je 10 zanimljivih pitanja iz različitih oblasti.
+                Odaberi tačan odgovor prije nego što vrijeme istekne.
+            </p>
+
+            <div class="quiz-features">
+                <span>10 pitanja</span>
+                <span>15 sekundi po pitanju</span>
+                <span>1 bod za tačan odgovor</span>
+            </div>
+
+            <button class="quiz-btn" onclick="startQuiz()">
+                Započni kviz
+            </button>
+        </div>
+
+        <div id="questionScreen" style="display:none;">
+
+            <div class="quiz-top">
+                <span class="quiz-badge" id="questionCounter">Pitanje 1 / 10</span>
+                <span class="timer" id="timer">⏱ 15 s</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-number" id="questionNumber">PITANJE 01</div>
+            <h2 class="question-text" id="questionText"></h2>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div class="quiz-actions">
+                <span id="scoreLabel">Osvojeni bodovi: 0</span>
+                <button class="quiz-btn" id="nextButton" onclick="nextQuestion()" disabled>
+                    Sljedeće pitanje →
+                </button>
+            </div>
+
+        </div>
+
+        <div class="result-screen" id="resultScreen">
+            <div class="result-icon" id="resultIcon">🏆</div>
+            <h2 id="resultTitle">Kviz je završen!</h2>
+            <div class="result-score" id="resultScore">0/10</div>
+            <p class="result-description" id="resultDescription"></p>
+
+            <div class="result-details">
+                <div class="result-detail">
+                    <strong id="correctCount">0</strong>
+                    <span>Tačnih odgovora</span>
+                </div>
+                <div class="result-detail">
+                    <strong id="wrongCount">0</strong>
+                    <span>Netačnih odgovora</span>
+                </div>
+                <div class="result-detail">
+                    <strong id="percentage">0%</strong>
+                    <span>Uspješnost</span>
+                </div>
+            </div>
+
+            <button class="quiz-btn" onclick="startQuiz()">
+                Igraj ponovo
+            </button>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <p>© Internacionalna poslovno-informaciona akademija Tuzla</p>
+</footer>
+
+<script>
+    // Pitanja i odgovori
+    const questions = [
+        {
+            question: "Koji je glavni grad Australije?",
+            answers: ["Sydney", "Melbourne", "Canberra", "Perth"],
+            correct: 2,
+            explanation: "Canberra je glavni grad Australije."
+        },
+        {
+            question: "Koja planeta je poznata kao Crvena planeta?",
+            answers: ["Venera", "Mars", "Jupiter", "Saturn"],
+            correct: 1,
+            explanation: "Mars je poznat kao Crvena planeta zbog željeznog oksida na površini."
+        },
+        {
+            question: "Koliko kontinenata postoji na Zemlji?",
+            answers: ["5", "6", "7", "8"],
+            correct: 2,
+            explanation: "U najčešće korištenom modelu postoji sedam kontinenata."
+        },
+        {
+            question: "Ko je napisao roman Na Drini ćuprija?",
+            answers: ["Meša Selimović", "Ivo Andrić", "Mak Dizdar", "Branko Ćopić"],
+            correct: 1,
+            explanation: "Roman Na Drini ćuprija napisao je Ivo Andrić."
+        },
+        {
+            question: "Koji je hemijski simbol za zlato?",
+            answers: ["Ag", "Fe", "Au", "Cu"],
+            correct: 2,
+            explanation: "Hemijski simbol za zlato je Au, od latinskog naziva aurum."
+        },
+        {
+            question: "Koliko iznosi kvadratni korijen broja 144?",
+            answers: ["10", "11", "12", "14"],
+            correct: 2,
+            explanation: "12 × 12 = 144."
+        },
+        {
+            question: "Koji okean je najveći na svijetu?",
+            answers: ["Atlantski", "Indijski", "Arktički", "Tihi"],
+            correct: 3,
+            explanation: "Tihi okean je najveći okean na Zemlji."
+        },
+        {
+            question: "Koji je programski jezik najčešće povezan s web interaktivnošću u pregledniku?",
+            answers: ["JavaScript", "C", "SQL", "Python"],
+            correct: 0,
+            explanation: "JavaScript se koristi za dodavanje interaktivnosti web stranicama."
+        },
+        {
+            question: "Koliko stranica ima pravilni šestougao?",
+            answers: ["5", "6", "7", "8"],
+            correct: 1,
+            explanation: "Šestougao ima šest stranica."
+        },
+        {
+            question: "Koji organ pumpa krv kroz ljudsko tijelo?",
+            answers: ["Pluća", "Jetra", "Srce", "Bubrezi"],
+            correct: 2,
+            explanation: "Srce pumpa krv kroz krvne sudove."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let correctAnswers = 0;
+    let wrongAnswers = 0;
+    let timeLeft = 15;
+    let timerInterval = null;
+    let answered = false;
+
+    // Pokretanje kviza
+    function startQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        correctAnswers = 0;
+        wrongAnswers = 0;
+
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("resultScreen").classList.remove("show");
+        document.getElementById("questionScreen").style.display = "block";
+
+        showQuestion();
+    }
+
+    // Prikaz trenutnog pitanja
+    function showQuestion() {
+        clearInterval(timerInterval);
+
+        answered = false;
+        timeLeft = 15;
+
+        const question = questions[currentQuestion];
+
+        document.getElementById("questionCounter").textContent =
+            `Pitanje ${currentQuestion + 1} / ${questions.length}`;
+
+        document.getElementById("questionNumber").textContent =
+            `PITANJE ${String(currentQuestion + 1).padStart(2, "0")}`;
+
+        document.getElementById("questionText").textContent =
+            question.question;
+
+        document.getElementById("scoreLabel").textContent =
+            `Osvojeni bodovi: ${score}`;
+
+        document.getElementById("progressFill").style.width =
+            `${(currentQuestion / questions.length) * 100}%`;
+
+        document.getElementById("feedback").className = "feedback";
+        document.getElementById("feedback").textContent = "";
+
+        const answersContainer = document.getElementById("answers");
+        answersContainer.innerHTML = "";
+
+        question.answers.forEach((answer, index) => {
+            const button = document.createElement("button");
+            button.className = "answer";
+
+            button.innerHTML =
+                `<span class="answer-letter">${String.fromCharCode(65 + index)}</span>`;
+
+            button.appendChild(document.createTextNode(answer));
+
+            button.addEventListener("click", () => selectAnswer(index));
+
+            answersContainer.appendChild(button);
+        });
+
+        document.getElementById("nextButton").disabled = true;
+
+        updateTimer();
+        timerInterval = setInterval(countdown, 1000);
+    }
+
+    // Odbrojavanje vremena
+    function countdown() {
+        timeLeft--;
+        updateTimer();
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+
+            if (!answered) {
+                selectAnswer(-1);
+            }
+        }
+    }
+
+    function updateTimer() {
+        const timer = document.getElementById("timer");
+
+        timer.textContent = `⏱ ${timeLeft} s`;
+
+        timer.classList.toggle("warning", timeLeft <= 5);
+    }
+
+    // Odabir odgovora
+    function selectAnswer(selectedIndex) {
+        if (answered) return;
+
+        answered = true;
+        clearInterval(timerInterval);
+
+        const question = questions[currentQuestion];
+        const buttons = document.querySelectorAll(".answer");
+        const feedback = document.getElementById("feedback");
+
+        buttons.forEach((button, index) => {
+            button.disabled = true;
+
+            if (index === question.correct) {
+                button.classList.add("correct");
+            } else if (index === selectedIndex) {
+                button.classList.add("wrong");
+            }
+        });
+
+        if (selectedIndex === question.correct) {
+            score++;
+            correctAnswers++;
+
+            feedback.className = "feedback show correct-feedback";
+            feedback.innerHTML =
+                "✓ Tačan odgovor! " + question.explanation;
+        } else {
+            wrongAnswers++;
+
+            feedback.className = "feedback show wrong-feedback";
+
+            const message = selectedIndex === -1
+                ? "Vrijeme je isteklo! "
+                : "Netačan odgovor. ";
+
+            feedback.textContent =
+                message + question.explanation;
+        }
+
+        document.getElementById("scoreLabel").textContent =
+            `Osvojeni bodovi: ${score}`;
+
+        document.getElementById("nextButton").disabled = false;
+
+        document.getElementById("nextButton").textContent =
+            currentQuestion === questions.length - 1
+                ? "Prikaži rezultat"
+                : "Sljedeće pitanje →";
+    }
+
+    // Prelazak na sljedeće pitanje
+    function nextQuestion() {
+        if (!answered) return;
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    // Prikaz konačnog rezultata
+    function showResult() {
+        clearInterval(timerInterval);
+
+        document.getElementById("questionScreen").style.display = "none";
+
+        const result = document.getElementById("resultScreen");
+        result.classList.add("show");
+
+        const percentage = Math.round(
+            (score / questions.length) * 100
+        );
+
+        let title;
+        let icon;
+        let description;
+
+        if (percentage === 100) {
+            title = "Savršeno! 🏆";
+            icon = "🏆";
+            description = "Nevjerovatno! Tačno si odgovorila na sva pitanja.";
+        } else if (percentage >= 80) {
+            title = "Odličan rezultat!";
+            icon = "🥇";
+            description = "Odlično poznaješ različite oblasti. Samo tako nastavi!";
+        } else if (percentage >= 60) {
+            title = "Vrlo dobro!";
+            icon = "🥈";
+            description = "Imaš dobro znanje, ali postoji još prostora za napredak.";
+        } else if (percentage >= 40) {
+            title = "Dobar pokušaj!";
+            icon = "📚";
+            description = "Uz malo vježbe možeš ostvariti još bolji rezultat.";
+        } else {
+            title = "Vrijeme je za novi pokušaj!";
+            icon = "💪";
+            description = "Ne odustaj! Pokušaj ponovo i popravi svoj rezultat.";
+        }
+
+        document.getElementById("resultIcon").textContent = icon;
+        document.getElementById("resultTitle").textContent = title;
+        document.getElementById("resultDescription").textContent = description;
+        document.getElementById("resultScore").textContent =
+            `${score}/${questions.length}`;
+
+        document.getElementById("correctCount").textContent = correctAnswers;
+        document.getElementById("wrongCount").textContent = wrongAnswers;
+        document.getElementById("percentage").textContent = percentage + "%";
+        document.getElementById("progressFill").style.width = "100%";
+    }
+</script>
+
+</body>
+</html>
