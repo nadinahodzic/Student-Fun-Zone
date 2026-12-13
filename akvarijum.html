@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akvarijum | IPI Akademija</title>
+
+<link rel="stylesheet" href="css/izgled.css">
+<link rel="icon" href="favicon.ico">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+.aquarium-page {
+    max-width: 1350px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.aquarium-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.aquarium-heading h1 {
+    font-size: 34px;
+    color: #292929;
+    margin-bottom: 10px;
+}
+
+.aquarium-heading p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.aquarium-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 17px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+    margin-bottom: 18px;
+}
+
+.aquarium-toolbar button,
+.aquarium-toolbar label {
+    border: none;
+    background: #b90e18;
+    color: white;
+    padding: 10px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: Verdana, sans-serif;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.aquarium-toolbar button:hover,
+.aquarium-toolbar label:hover {
+    background: #850a12;
+    transform: translateY(-2px);
+}
+
+.aquarium-toolbar .secondary {
+    background: #e9e4e2;
+    color: #333;
+}
+
+.aquarium-toolbar .secondary:hover {
+    background: #d8ceca;
+}
+
+.aquarium-toolbar input[type="color"] {
+    width: 27px;
+    height: 25px;
+    vertical-align: middle;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+.aquarium-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.aquarium-sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 17px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+}
+
+.aquarium-sidebar h2 {
+    font-size: 17px;
+    color: #333;
+    margin: 0 0 13px;
+}
+
+.aquarium-sidebar h3 {
+    font-size: 13px;
+    color: #777;
+    margin: 18px 0 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.element-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.element-option {
+    border: 1px solid #e5dfdc;
+    background: #faf8f7;
+    border-radius: 8px;
+    padding: 10px 5px;
+    cursor: pointer;
+    text-align: center;
+    color: #444;
+    font-family: Verdana, sans-serif;
+    transition: 0.2s;
+    min-width: 0;
+}
+
+.element-option:hover {
+    background: #f1e6e2;
+    border-color: #b90e18;
+    transform: translateY(-2px);
+}
+
+.element-option .emoji {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.element-option span:last-child {
+    display: block;
+    font-size: 10px;
+}
+
+.aquarium-hint {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #888;
+    margin-top: 18px;
+}
+
+.aquarium-stage {
+    min-width: 0;
+}
+
+#aquarium {
+    position: relative;
+    width: 100%;
+    height: 590px;
+    overflow: hidden;
+    border: 7px solid #b7d8df;
+    border-radius: 18px;
+    background: #8bd3e8;
+    box-shadow: inset 0 0 30px rgba(0,60,90,0.15),
+                0 5px 16px rgba(0,0,0,0.12);
+    touch-action: pan-y;
+}
+
+#aquarium::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.32),
+        transparent
+    );
+    pointer-events: none;
+}
+
+.aquarium-ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background:
+        radial-gradient(ellipse at 10% 20%, #e9cf9b 0 3px, transparent 4px),
+        radial-gradient(ellipse at 45% 50%, #d8b87c 0 3px, transparent 4px),
+        radial-gradient(ellipse at 75% 30%, #efd9aa 0 3px, transparent 4px),
+        linear-gradient(to bottom, #e8d09e, #c9a66d);
+    background-size: 45px 35px, 55px 40px, 40px 30px, 100% 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.aquarium-decoration {
+    position: absolute;
+    bottom: 43px;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(to top, rgba(0,0,0,0.08), transparent);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.aquarium-element {
+    position: absolute;
+    z-index: 5;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transform-origin: center;
+}
+
+.aquarium-element:active {
+    cursor: grabbing;
+}
+
+.aquarium-element.selected {
+    outline: 2px dashed #b90e18;
+    outline-offset: 5px;
+    border-radius: 8px;
+}
+
+.aquarium-element .visual {
+    display: block;
+    font-size: 48px;
+    line-height: 1.2;
+    filter: drop-shadow(2px 4px 3px rgba(0,0,0,0.18));
+}
+
+.aquarium-element.fish .visual {
+    animation: swim 3s ease-in-out infinite alternate;
+}
+
+.aquarium-element.plant .visual {
+    font-size: 58px;
+    transform-origin: bottom center;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+.aquarium-element .element-name {
+    display: block;
+    font-size: 9px;
+    color: #19485a;
+    text-align: center;
+    font-family: Verdana, sans-serif;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.8);
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+.element-delete {
+    display: none;
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: #b90e18;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 22px;
+    z-index: 20;
+}
+
+.aquarium-element.selected .element-delete {
+    display: block;
+}
+
+.bubble {
+    position: absolute;
+    bottom: 70px;
+    width: 10px;
+    height: 10px;
+    border: 1px solid rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: bubbleRise 6s linear infinite;
+    z-index: 3;
+}
+
+@keyframes swim {
+    from { transform: translateX(-4px); }
+    to { transform: translateX(9px); }
+}
+
+@keyframes sway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    15% { opacity: 0.8; }
+    100% {
+        transform: translateY(-470px);
+        opacity: 0;
+    }
+}
+
+.aquarium-bottom-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #777;
+    font-size: 12px;
+    padding: 12px 3px;
+}
+
+.aquarium-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 27px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.modal-box h2 {
+    color: #333;
+    margin: 0 0 15px;
+}
+
+.modal-box p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.modal-box label {
+    display: block;
+    color: #555;
+    font-size: 13px;
+    margin: 12px 0 6px;
+}
+
+.modal-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    background: #b90e18;
+    color: white;
+    cursor: pointer;
+}
+
+.modal-actions .cancel {
+    background: #777;
+}
+
+@media(max-width: 950px) {
+    .aquarium-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .aquarium-sidebar {
+        order: 1;
+    }
+
+    .aquarium-stage {
+        order: 2;
+    }
+
+    .element-options {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .aquarium-page {
+        padding: 10px;
+    }
+
+    .aquarium-heading h1 {
+        font-size: 27px;
+    }
+
+    #aquarium {
+        height: 480px;
+    }
+
+    .element-options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .aquarium-toolbar {
+        padding: 12px;
+    }
+
+    .aquarium-toolbar button,
+    .aquarium-toolbar label {
+        font-size: 10px;
+        padding: 9px;
+    }
+
+    .aquarium-element .visual {
+        font-size: 38px;
+    }
+
+    .aquarium-element.plant .visual {
+        font-size: 47px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">
+        <img src="slike/logo-ipi.png" alt="IPI Akademija">
+    </a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+
+            <li class="dropdown">
+                <a href="StudentFunZone.html">Student Fun Zone ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Whiteboard</a></li>
+                    <li><a href="visual-board.html">Visual Board</a></li>
+                    <li><a href="kanban.html">Kanban Board</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="aquarium-page">
+
+    <section class="aquarium-heading">
+        <h1>Moj akvarijum</h1>
+        <p>
+            Kreirajte svoj podvodni svijet, dodajte ribice, biljke
+            i dekoracije te uredite akvarijum po vlastitoj želji.
+        </p>
+    </section>
+
+    <section class="aquarium-toolbar">
+        <label>
+            Boja vode
+            <input type="color" id="waterColor" value="#8bd3e8">
+        </label>
+
+        <button class="secondary" onclick="feedFish()">Nahrani ribice</button>
+        <button class="secondary" onclick="toggleBubbles()">Mjehurići: uključeni</button>
+        <button class="secondary" onclick="toggleAnimation()">Animacija: uključena</button>
+        <button class="secondary" onclick="deleteSelected()">Obriši odabrano</button>
+        <button class="secondary" onclick="clearAquarium()">Očisti akvarijum</button>
+        <button onclick="exportPNG()">Snimi kao PNG</button>
+        <button onclick="exportPDF()">Snimi kao PDF</button>
+        <button onclick="openEmail()">Pošalji mailom</button>
+    </section>
+
+    <div class="aquarium-layout">
+
+        <aside class="aquarium-sidebar">
+            <h2>Dodaj elemente</h2>
+
+            <h3>Ribice</h3>
+            <div class="element-options">
+
+                <button class="element-option" onclick="addElement('fish','🐠','Klovn ribica')">
+                    <span class="emoji">🐠</span>
+                    <span>Klovn ribica</span>
+                </button>
+
+                <button class="element-option" onclick="addElement('fish','🐟','Zlatna ribica')">
+                    <span class="emoji">🐟</span>
+                    <span>Zlatna ribica</span>
+                </button>
+
+                <button class="element-option" onclick="addElement('fish','🐡','Riba napuhača')">
+                    <span class="emoji">🐡</span>
+                    <span>Riba napuhača</span>
+                </button>
+
+                <button class="element-option" onclick="addElement('fish','🦈','Ajkula')">
+                    <span class="emoji">🦈</span>
+                    <span>Ajkula</span>
+                </button>
+
+                <button class="element-option" onclick="addElement('fish','🐠','Riba leptir')">
+                    <span class="emoji">🐠</span>
+                    <span>Riba leptir</span>
+                </button>
+
+            </div>
+
+            <h3>Biljke i dekoracije</h3>
+            <div class="element-options">
+
+                <button class="element-option" onclick="addElement('plant','🌿','Vodena biljka')">
+                    <span class="emoji">🌿</span>
+                    <span>Biljka</span>
+                </button>
+
+                <button class="element-option" onclick="addElement('decoration','🪸','Koralj')">
+                    <span class="emoji">🪸</span>
+                    <span>Koralj</span>
+                </button>
+
+                <button class="element-option" onclick="addElement('decoration','🐚','Školjka')">
+                    <span class="emoji">🐚</span>
+                    <span>Školjka</span>
+                </button>
+
+                <button class="element-option" onclick="addElement('decoration','🪨','Kamen')">
+                    <span class="emoji">🪨</span>
+                    <span>Kamen</span>
+                </button>
+
+            </div>
+
+            <h3>Zone staništa</h3>
+            <div class="element-options">
+
+                <button class="element-option" onclick="addFishToZone('surface')">
+                    <span class="emoji">☀️</span>
+                    <span>Površina</span>
+                </button>
+
+                <button class="element-option" onclick="addFishToZone('middle')">
+                    <span class="emoji">🌊</span>
+                    <span>Sredina</span>
+                </button>
+
+                <button class="element-option" onclick="addFishToZone('bottom')">
+                    <span class="emoji">🫧</span>
+                    <span>Dno</span>
+                </button>
+
+            </div>
+
+            <p class="aquarium-hint">
+                Odaberite element da biste ga dodali u akvarijum.
+                Zatim ga možete pomjerati mišem ili prstom.
+                Klikom na element možete ga odabrati i obrisati.
+            </p>
+        </aside>
+
+        <section class="aquarium-stage">
+
+            <div id="aquarium">
+                <div class="aquarium-ground"></div>
+                <div class="aquarium-decoration"></div>
+            </div>
+
+            <div class="aquarium-bottom-info">
+                <span id="elementCount">Broj elemenata: 0</span>
+                <span>Akvarijum se automatski čuva.</span>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<div class="aquarium-modal" id="emailModal">
+    <div class="modal-box">
+        <h2>Pošalji akvarijum</h2>
+        <p>Unesite e-mail adresu na koju želite poslati poruku.</p>
+
+        <form id="emailForm">
+            <label for="emailAddress">E-mail adresa</label>
+            <input
+                type="email"
+                id="emailAddress"
+                placeholder="Unesite e-mail adresu"
+                required
+            >
+
+            <div class="modal-actions">
+                <button type="submit">Pošalji</button>
+                <button type="button" class="cancel" onclick="closeEmail()">Poništi</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>
+
+<script>
+const aquarium = document.getElementById("aquarium");
+const STORAGE_KEY = "ipi-aquarium";
+
+let selectedElement = null;
+let highestZIndex = 5;
+let bubblesEnabled = true;
+let animationEnabled = true;
+let bubbleInterval = null;
+let saveTimeout = null;
+
+function updateCount() {
+    const count = aquarium.querySelectorAll(".aquarium-element").length;
+    document.getElementById("elementCount").textContent =
+        "Broj elemenata: " + count;
+}
+
+function selectElement(element) {
+    if (selectedElement) {
+        selectedElement.classList.remove("selected");
+    }
+
+    selectedElement = element;
+
+    if (element) {
+        element.classList.add("selected");
+        element.style.zIndex = ++highestZIndex;
+    }
+}
+
+function createAquariumElement(type, emoji, name, left, top, id) {
+    const element = document.createElement("div");
+    element.className = "aquarium-element " + type;
+    element.dataset.id = id || String(Date.now() + Math.random());
+    element.dataset.name = name;
+    element.dataset.emoji = emoji;
+
+    element.style.left = left || (30 + Math.random() * 150) + "px";
+    element.style.top = top || (70 + Math.random() * 250) + "px";
+    element.style.zIndex = ++highestZIndex;
+
+    const visual = document.createElement("span");
+    visual.className = "visual";
+    visual.textContent = emoji;
+
+    const label = document.createElement("span");
+    label.className = "element-name";
+    label.textContent = name;
+
+    element.append(visual, label);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "element-delete";
+    deleteButton.type = "button";
+    deleteButton.textContent = "×";
+    deleteButton.title = "Obriši element";
+
+    deleteButton.addEventListener("click", function(event) {
+        event.stopPropagation();
+
+        if (selectedElement === element) {
+            selectedElement = null;
+        }
+
+        element.remove();
+        updateCount();
+        saveAquarium();
+    });
+
+    element.appendChild(deleteButton);
+    aquarium.appendChild(element);
+
+    makeDraggable(element);
+
+    element.addEventListener("click", function() {
+        selectElement(element);
+    });
+
+    updateAnimation(element);
+    updateCount();
+
+    return element;
+}
+
+function addElement(type, emoji, name) {
+    const element = createAquariumElement(type, emoji, name);
+    selectElement(element);
+    saveAquarium();
+}
+
+function makeDraggable(element) {
+    let startX = 0;
+    let startY = 0;
+    let originalX = 0;
+    let originalY = 0;
+    let dragging = false;
+
+    element.addEventListener("pointerdown", function(event) {
+        if (event.target.closest("button")) return;
+
+        event.preventDefault();
+        selectElement(element);
+
+        dragging = true;
+        startX = event.clientX;
+        startY = event.clientY;
+        originalX = element.offsetLeft;
+        originalY = element.offsetTop;
+
+        element.setPointerCapture(event.pointerId);
+    });
+
+    element.addEventListener("pointermove", function(event) {
+        if (!dragging) return;
+
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+
+        const maxX = Math.max(0, aquarium.clientWidth - element.offsetWidth);
+        const maxY = Math.max(0, aquarium.clientHeight - element.offsetHeight - 65);
+
+        element.style.left =
+            Math.max(0, Math.min(maxX, originalX + dx)) + "px";
+
+        element.style.top =
+            Math.max(0, Math.min(maxY, originalY + dy)) + "px";
+    });
+
+    element.addEventListener("pointerup", function() {
+        if (dragging) {
+            dragging = false;
+            saveAquarium();
+        }
+    });
+
+    element.addEventListener("pointercancel", function() {
+        dragging = false;
+        saveAquarium();
+    });
+}
+
+function deleteSelected() {
+    if (!selectedElement) {
+        alert("Prvo odaberite element koji želite obrisati.");
+        return;
+    }
+
+    selectedElement.remove();
+    selectedElement = null;
+
+    updateCount();
+    saveAquarium();
+}
+
+function clearAquarium() {
+    if (!confirm("Da li ste sigurni da želite očistiti cijeli akvarijum?")) {
+        return;
+    }
+
+    aquarium.querySelectorAll(".aquarium-element").forEach(element => {
+        element.remove();
+    });
+
+    selectedElement = null;
+    updateCount();
+    saveAquarium();
+}
+
+document.getElementById("waterColor").addEventListener("input", function() {
+    aquarium.style.backgroundColor = this.value;
+    saveAquarium();
+});
+
+function addFishToZone(zone) {
+    const fishTypes = [
+        { emoji: "🐠", name: "Klovn ribica" },
+        { emoji: "🐟", name: "Zlatna ribica" },
+        { emoji: "🐡", name: "Riba napuhača" },
+        { emoji: "🦈", name: "Ajkula" },
+        { emoji: "🐠", name: "Riba leptir" }
+    ];
+
+    const fish = fishTypes[Math.floor(Math.random() * fishTypes.length)];
+
+    let top;
+
+    if (zone === "surface") {
+        top = 75 + Math.random() * 70;
+    } else if (zone === "middle") {
+        top = 210 + Math.random() * 100;
+    } else {
+        top = aquarium.clientHeight - 170 + Math.random() * 35;
+    }
+
+    const left = 30 + Math.random() *
+        Math.max(20, aquarium.clientWidth - 120);
+
+    const element = createAquariumElement(
+        "fish",
+        fish.emoji,
+        fish.name,
+        left + "px",
+        top + "px"
+    );
+
+    element.dataset.zone = zone;
+
+    selectElement(element);
+    saveAquarium();
+}
+
+function feedFish() {
+    const fish = aquarium.querySelectorAll(".aquarium-element.fish");
+
+    if (fish.length === 0) {
+        alert("Prvo dodajte ribice u akvarijum.");
+        return;
+    }
+
+    fish.forEach(element => {
+        const food = document.createElement("span");
+        food.textContent = "🟡";
+        food.style.position = "absolute";
+        food.style.left = "50%";
+        food.style.top = "-15px";
+        food.style.fontSize = "14px";
+        food.style.pointerEvents = "none";
+        food.style.animation = "bubbleRise 2s ease-out forwards";
+
+        element.appendChild(food);
+
+        setTimeout(() => food.remove(), 2000);
+    });
+
+    alert("Ribice su nahranjene! 🐠");
+}
+
+function createBubble() {
+    if (!bubblesEnabled) return;
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    bubble.style.left = Math.random() * 95 + "%";
+    bubble.style.animationDuration = (4 + Math.random() * 4) + "s";
+    bubble.style.width = (5 + Math.random() * 12) + "px";
+    bubble.style.height = bubble.style.width;
+
+    aquarium.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 8500);
+}
+
+function startBubbles() {
+    if (bubbleInterval) {
+        clearInterval(bubbleInterval);
+    }
+
+    bubbleInterval = setInterval(createBubble, 650);
+}
+
+function toggleBubbles() {
+    bubblesEnabled = !bubblesEnabled;
+
+    const button = document.querySelector(
+        'button[onclick="toggleBubbles()"]'
+    );
+
+    button.textContent = bubblesEnabled
+        ? "Mjehurići: uključeni"
+        : "Mjehurići: isključeni";
+
+    if (bubblesEnabled) {
+        startBubbles();
+    } else {
+        clearInterval(bubbleInterval);
+        aquarium.querySelectorAll(".bubble").forEach(bubble => bubble.remove());
+    }
+}
+
+function updateAnimation(element) {
+    if (element.classList.contains("fish")) {
+        element.querySelector(".visual").style.animation =
+            animationEnabled ? "swim 3s ease-in-out infinite alternate" : "none";
+    }
+
+    if (element.classList.contains("plant")) {
+        element.querySelector(".visual").style.animation =
+            animationEnabled ? "sway 3s ease-in-out infinite alternate" : "none";
+    }
+}
+
+function toggleAnimation() {
+    animationEnabled = !animationEnabled;
+
+    aquarium.querySelectorAll(".aquarium-element").forEach(updateAnimation);
+
+    const button = document.querySelector(
+        'button[onclick="toggleAnimation()"]'
+    );
+
+    button.textContent = animationEnabled
+        ? "Animacija: uključena"
+        : "Animacija: isključena";
+}
+
+function saveAquarium() {
+    clearTimeout(saveTimeout);
+
+    saveTimeout = setTimeout(function() {
+        const elements = [];
+
+        aquarium.querySelectorAll(".aquarium-element").forEach(element => {
+            elements.push({
+                type: element.classList.contains("fish") ? "fish" :
+                      element.classList.contains("plant") ? "plant" : "decoration",
+                emoji: element.dataset.emoji,
+                name: element.dataset.name,
+                left: element.style.left,
+                top: element.style.top,
+                zone: element.dataset.zone || ""
+            });
+        });
+
+        const data = {
+            waterColor: aquarium.style.backgroundColor || "#8bd3e8",
+            elements: elements
+        };
+
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (error) {
+            alert("Akvarijum nije moguće sačuvati.");
+            console.error(error);
+        }
+    }, 250);
+}
+
+function loadAquarium() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+            updateCount();
+            return;
+        }
+
+        const data = JSON.parse(saved);
+
+        aquarium.style.backgroundColor =
+            data.waterColor || "#8bd3e8";
+
+        document.getElementById("waterColor").value =
+            data.waterColor || "#8bd3e8";
+
+        (data.elements || []).forEach(item => {
+            const element = createAquariumElement(
+                item.type,
+                item.emoji,
+                item.name,
+                item.left,
+                item.top
+            );
+
+            element.dataset.zone = item.zone || "";
+        });
+
+        if (selectedElement) {
+            selectedElement.classList.remove("selected");
+            selectedElement = null;
+        }
+
+        updateCount();
+
+    } catch (error) {
+        console.error("Greška pri učitavanju akvarijuma:", error);
+        alert("Sačuvani akvarijum nije moguće učitati.");
+    }
+}
+
+function prepareExport() {
+    if (selectedElement) {
+        selectedElement.classList.remove("selected");
+    }
+
+    aquarium.querySelectorAll(".element-delete").forEach(button => {
+        button.style.display = "none";
+    });
+
+    aquarium.querySelectorAll(".bubble").forEach(bubble => {
+        bubble.style.display = "none";
+    });
+}
+
+function restoreAfterExport() {
+    aquarium.querySelectorAll(".element-delete").forEach(button => {
+        button.style.display = "";
+    });
+
+    aquarium.querySelectorAll(".bubble").forEach(bubble => {
+        bubble.style.display = "";
+    });
+
+    if (selectedElement) {
+        selectedElement.classList.add("selected");
+    }
+}
+
+async function captureAquarium() {
+    prepareExport();
+
+    try {
+        return await html2canvas(aquarium, {
+            scale: 2,
+            backgroundColor: null
+        });
+    } finally {
+        restoreAfterExport();
+    }
+}
+
+async function exportPNG() {
+    try {
+        const canvas = await captureAquarium();
+
+        const link = document.createElement("a");
+        link.download = "IPI-Akvarijum.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+    } catch (error) {
+        alert("Greška prilikom snimanja PNG datoteke.");
+        console.error(error);
+    }
+}
+
+async function exportPDF() {
+    try {
+        const canvas = await captureAquarium();
+        const image = canvas.toDataURL("image/png");
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("landscape", "mm", "a4");
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        const margin = 10;
+
+        const ratio = Math.min(
+            (pageWidth - margin * 2) / canvas.width,
+            (pageHeight - margin * 2) / canvas.height
+        );
+
+        const width = canvas.width * ratio;
+        const height = canvas.height * ratio;
+
+        pdf.addImage(
+            image,
+            "PNG",
+            (pageWidth - width) / 2,
+            (pageHeight - height) / 2,
+            width,
+            height
+        );
+
+        pdf.save("IPI-Akvarijum.pdf");
+
+    } catch (error) {
+        alert("Greška prilikom izrade PDF datoteke.");
+        console.error(error);
+    }
+}
+
+function openEmail() {
+    document.getElementById("emailModal").style.display = "flex";
+    document.getElementById("emailAddress").focus();
+}
+
+function closeEmail() {
+    document.getElementById("emailModal").style.display = "none";
+}
+
+document.getElementById("emailForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("emailAddress").value.trim();
+
+    const subject = encodeURIComponent("IPI Akademija - Akvarijum");
+
+    const body = encodeURIComponent(
+        "Poštovani,\n\n" +
+        "Šaljem vam poruku u vezi sa akvarijumom kreiranim " +
+        "u okviru Student Fun Zone projekta.\n\n" +
+        "Srdačan pozdrav."
+    );
+
+    window.location.href =
+        "mailto:" + encodeURIComponent(email) +
+        "?subject=" + subject +
+        "&body=" + body;
+
+    closeEmail();
+});
+
+document.getElementById("emailModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeEmail();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeEmail();
+    }
+});
+
+aquarium.addEventListener("pointerdown", function(event) {
+    if (event.target === aquarium && selectedElement) {
+        selectedElement.classList.remove("selected");
+        selectedElement = null;
+    }
+});
+
+loadAquarium();
+startBubbles();
+</script>
+
+</body>
+</html>
