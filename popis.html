@@ -7,6 +7,657 @@
     <title>Popis kurseva | IPI Akademija Tuzla</title>
     <link rel="stylesheet" href="css/izgled.css">
     <link rel="icon" href="favicon.ico">
+
+    <style>
+        /* =====================================
+           KATALOG KURSEVA
+        ===================================== */
+
+        .course-catalog {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 35px 45px 55px;
+            background:
+                radial-gradient(circle at 5% 20%, rgba(173,20,32,.045), transparent 20%),
+                radial-gradient(circle at 95% 25%, rgba(36,55,80,.06), transparent 22%),
+                #f7f8fb;
+            min-height: 80vh;
+        }
+
+        .catalog-hero {
+            text-align: center;
+            padding: 32px 15px 25px;
+            position: relative;
+        }
+
+        .intro-label {
+            display: inline-block;
+            color: #a41420;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .catalog-hero h1 {
+            color: #243750;
+            font-size: clamp(30px, 4vw, 43px);
+            margin: 0 0 12px;
+        }
+
+        .catalog-hero > p {
+            color: #737d89;
+            font-size: 14px;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .catalog-statistics {
+            display: flex;
+            justify-content: center;
+            gap: 55px;
+            margin-top: 27px;
+        }
+
+        .catalog-statistics div {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .catalog-statistics strong {
+            color: #ad1420;
+            font-size: 22px;
+        }
+
+        .catalog-statistics span {
+            color: #737d89;
+            font-size: 11px;
+        }
+
+        /* =====================================
+           PRETRAGA I FILTERI
+        ===================================== */
+
+        .catalog-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0 25px;
+        }
+
+        .catalog-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            flex: 1;
+        }
+
+        .catalog-search {
+            width: 220px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 13px;
+            background: #fff;
+            border: 1px solid #dfe3e9;
+            border-radius: 9px;
+        }
+
+        .catalog-search span {
+            color: #8b929d;
+            font-size: 17px;
+        }
+
+        .catalog-search input {
+            border: none;
+            outline: none;
+            width: 100%;
+            min-width: 0;
+            font: inherit;
+            font-size: 12px;
+            color: #333d4b;
+            background: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        .filter-button {
+            border: 1px solid #e0e4ea;
+            background: #fff;
+            color: #3d4652;
+            border-radius: 22px;
+            padding: 10px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            background: #ad1420;
+            border-color: #ad1420;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .sort-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #68717e;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .sort-control select {
+            width: auto;
+            min-width: 135px;
+            height: 40px;
+            margin: 0;
+            padding: 8px 12px;
+            border: 1px solid #dfe3e9;
+            border-radius: 8px;
+            background: white;
+            color: #333d4b;
+            font-size: 12px;
+        }
+
+        .results-info {
+            color: #737d89;
+            font-size: 12px;
+            margin: 0 0 15px;
+        }
+
+        /* =====================================
+           KARTICE KURSEVA
+        ===================================== */
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .catalog-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 235px;
+            padding: 21px 20px 17px;
+            background: #fff;
+            border: 1px solid #e3e7ed;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(31,45,61,.035);
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+
+        .catalog-card:hover {
+            transform: translateY(-4px);
+            border-color: #d9a7ab;
+            box-shadow: 0 12px 25px rgba(31,45,61,.09);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .card-category {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #596575;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #f9e9eb;
+            color: #ad1420;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .course-code {
+            color: #a0a7b1;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .catalog-card h3 {
+            color: #27364a;
+            font-size: 16px;
+            line-height: 1.4;
+            margin: 0 0 8px;
+        }
+
+        .catalog-card > p {
+            color: #707985;
+            font-size: 12px;
+            line-height: 1.65;
+            margin: 0 0 15px;
+            flex: 1;
+        }
+
+        .course-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 11px;
+            padding: 11px 0;
+            border-top: 1px solid #eef0f3;
+            color: #7c8590;
+            font-size: 10px;
+        }
+
+        .course-level {
+            display: inline-block;
+            padding: 5px 9px;
+            color: #8f1720;
+            background: #fbebed;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .details-button {
+            padding: 9px 13px;
+            color: #303b49;
+            background: #fff;
+            border: 1px solid #dce1e7;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .details-button:hover {
+            border-color: #ad1420;
+            color: #ad1420;
+            background: #fff8f8;
+            transform: none;
+        }
+
+        .apply-button {
+            padding: 9px 5px;
+            color: #ad1420;
+            background: transparent;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .apply-button:hover {
+            color: #790c14;
+            background: transparent;
+            transform: none;
+            text-decoration: underline;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 55px 20px;
+            background: white;
+            border: 1px solid #e3e7ed;
+            border-radius: 12px;
+            color: #737d89;
+        }
+
+        .no-results strong {
+            display: block;
+            color: #243750;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        /* =====================================
+           POZIV NA AKCIJU
+        ===================================== */
+
+        .catalog-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            margin-top: 45px;
+            padding: 30px 35px;
+            background: #243750;
+            border-radius: 14px;
+            color: white;
+        }
+
+        .catalog-cta span {
+            color: #e5aeb3;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .catalog-cta h2 {
+            color: white;
+            margin: 8px 0;
+            font-size: 23px;
+        }
+
+        .catalog-cta p {
+            color: #d4dbe4;
+            font-size: 12px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .catalog-cta a {
+            flex-shrink: 0;
+            padding: 13px 18px;
+            background: #ad1420;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .catalog-cta a:hover {
+            background: #870d17;
+            transform: translateY(-2px);
+        }
+
+        /* =====================================
+           MODAL PROZORI
+        ===================================== */
+
+        .catalog-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(20,30,43,.62);
+            backdrop-filter: blur(3px);
+        }
+
+        .catalog-modal.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 490px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.2);
+            animation: modalAppear .2s ease;
+        }
+
+        @keyframes modalAppear {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-heading h2 {
+            color: #243750;
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .modal-heading p {
+            color: #7a8490;
+            font-size: 12px;
+            margin: 6px 0 0;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: #f1f3f6;
+            color: #4b5563;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+        .modal-close:hover {
+            background: #e7e9ed;
+            transform: none;
+        }
+
+        .modal-course-name {
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            color: #8f1720;
+            background: #fbebed;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .modal-field {
+            margin-bottom: 14px;
+        }
+
+        .modal-field label {
+            display: block;
+            width: 100%;
+            margin-bottom: 6px;
+            color: #394454;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .modal-field input,
+        .modal-field textarea {
+            width: 100%;
+            padding: 11px 12px;
+            margin: 0;
+            border: 1px solid #dce1e7;
+            border-radius: 8px;
+            outline: none;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .modal-field input:focus,
+        .modal-field textarea:focus {
+            border-color: #ad1420;
+            box-shadow: 0 0 0 3px rgba(173,20,32,.08);
+        }
+
+        .modal-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px;
+            background: #ad1420;
+            color: white;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .modal-submit:hover {
+            background: #870d17;
+        }
+
+        .modal-note {
+            margin: 13px 0 0;
+            color: #858d98;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .detail-description {
+            color: #657080;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .detail-label {
+            display: inline-block;
+            padding: 7px 11px;
+            margin-bottom: 15px;
+            color: #8f1720;
+            background: #fbebed;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .form-message {
+            display: none;
+            padding: 12px;
+            margin-top: 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .form-message.error {
+            display: block;
+            color: #9b1720;
+            background: #fff0f0;
+        }
+
+        .form-message.success {
+            display: block;
+            color: #17643b;
+            background: #eaf8ef;
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 1050px) {
+            .catalog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .course-catalog {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .course-catalog {
+                width: 100%;
+                padding: 20px 14px 35px;
+            }
+
+            .catalog-hero {
+                padding: 25px 5px 15px;
+            }
+
+            .catalog-statistics {
+                gap: 25px;
+            }
+
+            .catalog-toolbar {
+                align-items: stretch;
+            }
+
+            .catalog-controls {
+                width: 100%;
+            }
+
+            .catalog-search {
+                width: 100%;
+                flex-basis: 100%;
+            }
+
+            .sort-control {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .sort-control select {
+                flex: 1;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-cta {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px;
+            }
+
+            .catalog-cta a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .catalog-statistics {
+                gap: 15px;
+            }
+
+            .catalog-statistics strong {
+                font-size: 19px;
+            }
+
+            .catalog-statistics span {
+                font-size: 10px;
+            }
+
+            .filter-button {
+                padding: 9px 11px;
+                font-size: 10px;
+            }
+
+            .modal-box {
+                padding: 21px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -42,23 +693,23 @@
 <main class="course-catalog">
 
     <section class="catalog-hero">
-        <span class="intro-label">✦ IPI AKADEMIJA · OBRAZOVNI PROGRAMI</span>
+        <span class="intro-label">✦ IPI AKADEMIJA · KATALOG EDUKACIJA</span>
 
         <h1>Popis kurseva</h1>
 
         <p>
-            Otkrijte programe koji će vam pomoći da unaprijedite
-            svoja znanja i razvijete digitalne vještine.
+            Istražite našu ponudu edukativnih programa i pronađite
+            oblast koja odgovara vašim interesovanjima.
         </p>
 
         <div class="catalog-statistics">
             <div>
-                <strong>12</strong>
-                <span>Programa</span>
+                <strong id="totalCourses">12</strong>
+                <span>Kurseva</span>
             </div>
 
             <div>
-                <strong>2</strong>
+                <strong>02</strong>
                 <span>Obrazovne oblasti</span>
             </div>
 
@@ -69,143 +720,59 @@
         </div>
     </section>
 
-    <section class="catalog-section">
+    <section class="catalog-toolbar">
 
-        <div class="catalog-section-heading">
-            <div>
-                <span class="catalog-category-label">KATEGORIJA 01</span>
-                <h2>Osnove računara i Interneta</h2>
-                <p>
-                    Steknite osnovna znanja za svakodnevni rad
-                    s računarima i digitalnim alatima.
-                </p>
+        <div class="catalog-controls">
+
+            <div class="catalog-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="courseSearch"
+                    placeholder="Pretraži kurseve..."
+                    aria-label="Pretraži kurseve">
             </div>
 
-            <span class="catalog-count">08 kurseva</span>
+            <button class="filter-button active" data-filter="all">
+                Svi kursevi
+            </button>
+
+            <button class="filter-button" data-filter="basics">
+                ICT osnove
+            </button>
+
+            <button class="filter-button" data-filter="web">
+                Web tehnologije
+            </button>
+
         </div>
 
-        <div class="catalog-grid">
+        <div class="sort-control">
+            <label for="courseSort">Sortiraj po:</label>
 
-            <article class="catalog-card">
-                <span class="catalog-number">01</span>
-                <div class="catalog-icon">▣</div>
-                <h3>Osnove računara (Windows)</h3>
-                <p>Upoznavanje s osnovama korištenja računara i operativnog sistema Windows.</p>
-                <span class="catalog-tag">Osnovni nivo</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">02</span>
-                <div class="catalog-icon">◎</div>
-                <h3>Osnove komunikacija</h3>
-                <p>Osnove korištenja Interneta, Internet Explorera i Microsoft Outlooka.</p>
-                <span class="catalog-tag">Osnovni nivo</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">03</span>
-                <div class="catalog-icon">▤</div>
-                <h3>Obrada teksta (Word)</h3>
-                <p>Upoznavanje s alatima za pisanje i oblikovanje tekstualnih dokumenata.</p>
-                <span class="catalog-tag">Osnovni nivo</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">04</span>
-                <div class="catalog-icon">▦</div>
-                <h3>Proračunske tablice (Excel)</h3>
-                <p>Rad s tabelama, podacima i osnovnim funkcijama programa Excel.</p>
-                <span class="catalog-tag">Osnovni nivo</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">05</span>
-                <div class="catalog-icon">▧</div>
-                <h3>Uporaba baza podataka (Access)</h3>
-                <p>Upoznavanje s bazama podataka i njihovom praktičnom upotrebom.</p>
-                <span class="catalog-tag">Osnovni nivo</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">06</span>
-                <div class="catalog-icon">▱</div>
-                <h3>Prezentacije (PowerPoint)</h3>
-                <p>Izrada i oblikovanje prezentacija uz korištenje programa PowerPoint.</p>
-                <span class="catalog-tag">Osnovni nivo</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">07</span>
-                <div class="catalog-icon">◇</div>
-                <h3>IT sigurnost</h3>
-                <p>Upoznavanje s osnovama informatičke sigurnosti i zaštite podataka.</p>
-                <span class="catalog-tag">Osnovni nivo</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">08</span>
-                <div class="catalog-icon">⌘</div>
-                <h3>Online saradnja</h3>
-                <p>Upoznavanje s mogućnostima saradnje i komunikacije putem Interneta.</p>
-                <span class="catalog-tag">Osnovni nivo</span>
-            </article>
-
+            <select id="courseSort">
+                <option value="default">Početnom redoslijedu</option>
+                <option value="az">Nazivu (A–Ž)</option>
+                <option value="za">Nazivu (Ž–A)</option>
+            </select>
         </div>
 
     </section>
 
-    <section class="catalog-section web-section">
+    <p class="results-info" id="resultsInfo">
+        Prikazano 12 kurseva
+    </p>
 
-        <div class="catalog-section-heading">
-            <div>
-                <span class="catalog-category-label">KATEGORIJA 02</span>
-                <h2>Web tehnologije i izrada stranica</h2>
-                <p>
-                    Upoznajte tehnologije koje se koriste za izradu
-                    modernih web-stranica i web-sjedišta.
-                </p>
-            </div>
+    <section class="catalog-grid" id="catalogGrid">
 
-            <span class="catalog-count">04 kursa</span>
-        </div>
-
-        <div class="catalog-grid">
-
-            <article class="catalog-card">
-                <span class="catalog-number">09</span>
-                <div class="catalog-icon">〈 〉</div>
-                <h3>Uvod u HTML</h3>
-                <p>Upoznavanje s osnovama HTML-a i strukturom web-stranica.</p>
-                <span class="catalog-tag">Web tehnologije</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">10</span>
-                <div class="catalog-icon">✳</div>
-                <h3>Uvod u CSS</h3>
-                <p>Oblikovanje web-stranica, boje, raspored elemenata i stilovi.</p>
-                <span class="catalog-tag">Web tehnologije</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">11</span>
-                <div class="catalog-icon">JS</div>
-                <h3>Osnove JavaScripta</h3>
-                <p>Upoznavanje s programiranjem i dodavanjem interaktivnosti web-stranicama.</p>
-                <span class="catalog-tag">Web tehnologije</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">12</span>
-                <div class="catalog-icon">〈 / 〉</div>
-                <h3>Uvod u XML</h3>
-                <p>Osnove strukturiranja, organizacije i razmjene podataka pomoću XML-a.</p>
-                <span class="catalog-tag">Web tehnologije</span>
-            </article>
-
-        </div>
+        <!-- KURSEVI SE PRIKAZUJU PUTEM JAVASCRIPTA -->
 
     </section>
+
+    <div class="no-results" id="noResults">
+        <strong>Nema pronađenih kurseva.</strong>
+        Pokušajte s drugim pojmom za pretragu ili odaberite drugu kategoriju.
+    </div>
 
     <section class="catalog-cta">
         <div>
@@ -217,7 +784,9 @@
             </p>
         </div>
 
-        <a href="raspored.html">Pogledaj raspored <span>→</span></a>
+        <a href="raspored.html">
+            Pogledaj raspored →
+        </a>
     </section>
 
 </main>
@@ -225,6 +794,507 @@
 <footer>
     &copy; Internacionalna poslovno-informaciona akademija Tuzla
 </footer>
+
+
+<!-- MODAL: DETALJI KURSA -->
+
+<div class="catalog-modal" id="detailsModal">
+    <div class="modal-box">
+
+        <div class="modal-heading">
+            <div>
+                <h2 id="detailsTitle">Detalji kursa</h2>
+                <p>Informacije o odabranom programu</p>
+            </div>
+
+            <button class="modal-close" data-close="detailsModal"
+                    aria-label="Zatvori">×</button>
+        </div>
+
+        <span class="detail-label" id="detailsCategory"></span>
+
+        <p class="detail-description" id="detailsDescription"></p>
+
+        <button class="modal-submit" id="detailsApplyButton">
+            Prijavi se na ovaj kurs
+        </button>
+
+    </div>
+</div>
+
+
+<!-- MODAL: PRIJAVA -->
+
+<div class="catalog-modal" id="applyModal">
+    <div class="modal-box">
+
+        <div class="modal-heading">
+            <div>
+                <h2>Prijava na kurs</h2>
+                <p>Popunite podatke za prijavu.</p>
+            </div>
+
+            <button class="modal-close" data-close="applyModal"
+                    aria-label="Zatvori">×</button>
+        </div>
+
+        <div class="modal-course-name" id="applyCourseName">
+            Odabrani kurs
+        </div>
+
+        <form id="applicationForm">
+
+            <div class="modal-field">
+                <label for="appName">Ime i prezime *</label>
+                <input
+                    type="text"
+                    id="appName"
+                    name="name"
+                    placeholder="Unesite ime i prezime"
+                    required
+                    minlength="3">
+            </div>
+
+            <div class="modal-field">
+                <label for="appEmail">E-mail adresa *</label>
+                <input
+                    type="email"
+                    id="appEmail"
+                    name="email"
+                    placeholder="ime@email.com"
+                    required>
+            </div>
+
+            <div class="modal-field">
+                <label for="appPhone">Broj telefona</label>
+                <input
+                    type="tel"
+                    id="appPhone"
+                    name="phone"
+                    placeholder="Unesite broj telefona">
+            </div>
+
+            <div class="modal-field">
+                <label for="appMessage">Dodatna napomena</label>
+                <textarea
+                    id="appMessage"
+                    name="message"
+                    rows="3"
+                    placeholder="Vaša poruka (opcionalno)"></textarea>
+            </div>
+
+            <button type="submit" class="modal-submit">
+                Pripremi prijavu
+            </button>
+
+            <div class="form-message" id="formMessage"></div>
+
+            <p class="modal-note">
+                Polja označena zvjezdicom su obavezna.
+                Prijava se ne šalje automatski dok ne bude povezana
+                s prijavnim sistemom akademije.
+            </p>
+
+        </form>
+
+    </div>
+</div>
+
+
+<script>
+    /* =====================================
+       PODACI O KURSEVIMA
+    ===================================== */
+
+    const courses = [
+        {
+            id: 1,
+            title: "Osnove računara (Windows)",
+            description: "Upoznavanje s osnovama korištenja računara i operativnog sistema Windows.",
+            category: "basics",
+            categoryName: "ICT osnove",
+            level: "Osnovni nivo",
+            icon: "▣",
+            code: "ICT 01"
+        },
+        {
+            id: 2,
+            title: "Osnove komunikacija",
+            description: "Osnove korištenja Interneta i elektronske komunikacije.",
+            category: "basics",
+            categoryName: "ICT osnove",
+            level: "Osnovni nivo",
+            icon: "◎",
+            code: "ICT 02"
+        },
+        {
+            id: 3,
+            title: "Obrada teksta (Word)",
+            description: "Upoznavanje s alatima za pisanje i oblikovanje tekstualnih dokumenata.",
+            category: "basics",
+            categoryName: "ICT osnove",
+            level: "Osnovni nivo",
+            icon: "▤",
+            code: "ICT 03"
+        },
+        {
+            id: 4,
+            title: "Proračunske tablice (Excel)",
+            description: "Rad s tabelama, podacima i osnovnim funkcijama programa Excel.",
+            category: "basics",
+            categoryName: "ICT osnove",
+            level: "Osnovni nivo",
+            icon: "▦",
+            code: "ICT 04"
+        },
+        {
+            id: 5,
+            title: "Uporaba baza podataka (Access)",
+            description: "Upoznavanje s bazama podataka i njihovom praktičnom upotrebom.",
+            category: "basics",
+            categoryName: "ICT osnove",
+            level: "Osnovni nivo",
+            icon: "▧",
+            code: "ICT 05"
+        },
+        {
+            id: 6,
+            title: "Prezentacije (PowerPoint)",
+            description: "Izrada i oblikovanje prezentacija uz korištenje programa PowerPoint.",
+            category: "basics",
+            categoryName: "ICT osnove",
+            level: "Osnovni nivo",
+            icon: "▱",
+            code: "ICT 06"
+        },
+        {
+            id: 7,
+            title: "IT sigurnost",
+            description: "Upoznavanje s osnovama informatičke sigurnosti i zaštite podataka.",
+            category: "basics",
+            categoryName: "ICT osnove",
+            level: "Osnovni nivo",
+            icon: "◇",
+            code: "ICT 07"
+        },
+        {
+            id: 8,
+            title: "Online saradnja",
+            description: "Upoznavanje s mogućnostima saradnje i komunikacije putem Interneta.",
+            category: "basics",
+            categoryName: "ICT osnove",
+            level: "Osnovni nivo",
+            icon: "⌘",
+            code: "ICT 08"
+        },
+        {
+            id: 9,
+            title: "Uvod u HTML",
+            description: "Upoznavanje s osnovama HTML-a i strukturom web-stranica.",
+            category: "web",
+            categoryName: "Web tehnologije",
+            level: "Početni nivo",
+            icon: "〈 〉",
+            code: "WEB 01"
+        },
+        {
+            id: 10,
+            title: "Uvod u CSS",
+            description: "Oblikovanje web-stranica, boje, raspored elemenata i stilovi.",
+            category: "web",
+            categoryName: "Web tehnologije",
+            level: "Početni nivo",
+            icon: "✳",
+            code: "WEB 02"
+        },
+        {
+            id: 11,
+            title: "Osnove JavaScripta",
+            description: "Upoznavanje s programiranjem i dodavanjem interaktivnosti web-stranicama.",
+            category: "web",
+            categoryName: "Web tehnologije",
+            level: "Početni nivo",
+            icon: "JS",
+            code: "WEB 03"
+        },
+        {
+            id: 12,
+            title: "Uvod u XML",
+            description: "Osnove strukturiranja, organizacije i razmjene podataka pomoću XML-a.",
+            category: "web",
+            categoryName: "Web tehnologije",
+            level: "Početni nivo",
+            icon: "〈/〉",
+            code: "WEB 04"
+        }
+    ];
+
+    /* =====================================
+       ELEMENTI STRANICE
+    ===================================== */
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const courseSearch = document.getElementById("courseSearch");
+    const courseSort = document.getElementById("courseSort");
+    const resultsInfo = document.getElementById("resultsInfo");
+    const noResults = document.getElementById("noResults");
+
+    let activeFilter = "all";
+    let selectedCourse = null;
+
+    document.getElementById("totalCourses").textContent = courses.length;
+
+    /* =====================================
+       PRIKAZ KURSEVA
+    ===================================== */
+
+    function renderCourses() {
+        const searchTerm = courseSearch.value
+            .toLocaleLowerCase("bs")
+            .trim();
+
+        let filteredCourses = courses.filter(course => {
+            const matchesCategory =
+                activeFilter === "all" ||
+                course.category === activeFilter;
+
+            const matchesSearch =
+                course.title.toLocaleLowerCase("bs").includes(searchTerm) ||
+                course.description.toLocaleLowerCase("bs").includes(searchTerm) ||
+                course.categoryName.toLocaleLowerCase("bs").includes(searchTerm);
+
+            return matchesCategory && matchesSearch;
+        });
+
+        if (courseSort.value === "az") {
+            filteredCourses.sort((a, b) =>
+                a.title.localeCompare(b.title, "bs")
+            );
+        }
+
+        if (courseSort.value === "za") {
+            filteredCourses.sort((a, b) =>
+                b.title.localeCompare(a.title, "bs")
+            );
+        }
+
+        catalogGrid.innerHTML = "";
+
+        resultsInfo.textContent =
+            "Prikazano " + filteredCourses.length +
+            (filteredCourses.length === 1 ? " kurs" :
+            filteredCourses.length < 5 ? " kursa" : " kurseva");
+
+        noResults.style.display =
+            filteredCourses.length === 0 ? "block" : "none";
+
+        filteredCourses.forEach(course => {
+            const card = document.createElement("article");
+            card.className = "catalog-card";
+
+            card.innerHTML = `
+                <div class="card-top">
+                    <div class="card-category">
+                        <span class="card-icon"></span>
+                        <span></span>
+                    </div>
+                    <span class="course-code"></span>
+                </div>
+
+                <h3></h3>
+                <p></p>
+
+                <div class="course-meta">
+                    <span class="course-level"></span>
+                    <span class="course-category"></span>
+                </div>
+
+                <div class="card-actions">
+                    <button class="details-button" type="button">
+                        Saznaj više →
+                    </button>
+
+                    <button class="apply-button" type="button">
+                        Prijavi se
+                    </button>
+                </div>
+            `;
+
+            card.querySelector(".card-icon").textContent = course.icon;
+            card.querySelector(".card-category span:last-child").textContent =
+                course.categoryName;
+            card.querySelector(".course-code").textContent = course.code;
+            card.querySelector("h3").textContent = course.title;
+            card.querySelector("p").textContent = course.description;
+            card.querySelector(".course-level").textContent = course.level;
+            card.querySelector(".course-category").textContent =
+                course.category === "web" ? "Web programiranje" : "Informatika";
+
+            card.querySelector(".details-button").addEventListener("click", () => {
+                openDetails(course.id);
+            });
+
+            card.querySelector(".apply-button").addEventListener("click", () => {
+                openApplication(course.id);
+            });
+
+            catalogGrid.appendChild(card);
+        });
+    }
+
+    /* =====================================
+       FILTERI
+    ===================================== */
+
+    document.querySelectorAll(".filter-button").forEach(button => {
+        button.addEventListener("click", () => {
+            document.querySelectorAll(".filter-button").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+            activeFilter = button.dataset.filter;
+
+            renderCourses();
+        });
+    });
+
+    courseSearch.addEventListener("input", renderCourses);
+    courseSort.addEventListener("change", renderCourses);
+
+    /* =====================================
+       MODAL PROZORI
+    ===================================== */
+
+    function openModal(id) {
+        document.getElementById(id).classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+
+        if (!document.querySelector(".catalog-modal.open")) {
+            document.body.style.overflow = "";
+        }
+    }
+
+    document.querySelectorAll("[data-close]").forEach(button => {
+        button.addEventListener("click", () => {
+            closeModal(button.dataset.close);
+        });
+    });
+
+    document.querySelectorAll(".catalog-modal").forEach(modal => {
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                closeModal(modal.id);
+            }
+        });
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            document.querySelectorAll(".catalog-modal.open").forEach(modal => {
+                closeModal(modal.id);
+            });
+        }
+    });
+
+    /* =====================================
+       DETALJI KURSA
+    ===================================== */
+
+    function openDetails(courseId) {
+        selectedCourse = courses.find(course => course.id === courseId);
+
+        if (!selectedCourse) return;
+
+        document.getElementById("detailsTitle").textContent =
+            selectedCourse.title;
+
+        document.getElementById("detailsCategory").textContent =
+            selectedCourse.categoryName + " · " + selectedCourse.level;
+
+        document.getElementById("detailsDescription").textContent =
+            selectedCourse.description;
+
+        openModal("detailsModal");
+    }
+
+    document.getElementById("detailsApplyButton").addEventListener("click", () => {
+        if (!selectedCourse) return;
+
+        closeModal("detailsModal");
+        openApplication(selectedCourse.id);
+    });
+
+    /* =====================================
+       PRIJAVA NA KURS
+    ===================================== */
+
+    function openApplication(courseId) {
+        selectedCourse = courses.find(course => course.id === courseId);
+
+        if (!selectedCourse) return;
+
+        document.getElementById("applyCourseName").textContent =
+            selectedCourse.title;
+
+        document.getElementById("applicationForm").reset();
+
+        const message = document.getElementById("formMessage");
+        message.className = "form-message";
+        message.textContent = "";
+
+        openModal("applyModal");
+    }
+
+    document.getElementById("applicationForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        if (!selectedCourse) return;
+
+        const name = document.getElementById("appName").value.trim();
+        const email = document.getElementById("appEmail").value.trim();
+        const phone = document.getElementById("appPhone").value.trim();
+        const note = document.getElementById("appMessage").value.trim();
+
+        const message = document.getElementById("formMessage");
+
+        if (name.length < 3 || !email) {
+            message.className = "form-message error";
+            message.textContent =
+                "Provjerite uneseno ime i e-mail adresu.";
+            return;
+        }
+
+        /*
+          Frontend trenutno provjerava podatke.
+          Za stvarno slanje potrebno je povezati backend ili servis
+          za prijave. Ne prikazujemo lažnu potvrdu o poslanom e-mailu.
+        */
+
+        message.className = "form-message success";
+        message.textContent =
+            "Podaci su uspješno provjereni. Forma je spremna za povezivanje s prijavnim sistemom. Prijava još nije poslana.";
+
+        console.log("Podaci prijave:", {
+            course: selectedCourse.title,
+            name,
+            email,
+            phone,
+            note
+        });
+    });
+
+    /* =====================================
+       POČETNO UČITAVANJE
+    ===================================== */
+
+    renderCourses();
+
+</script>
 
 </body>
 </html>
